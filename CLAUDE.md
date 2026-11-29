@@ -34,6 +34,7 @@ To preview, serve the repo root, for example with `python3 -m http.server`, and 
 ## Content rules (from the repo's history and comments)
 
 - Content follows the teacher's slides, handouts, textbook pages and videos. The comment block above `DECKS` in Swipe logs which lessons are covered. Update it when you add a lesson.
+- Keep everything plain geography study material: no video-game themes, characters or obstacle courses.
 - Leave out answers to anything that is homework or gets handed in: worksheets, notebook questions, Apply It!/Viewpoints questions, research and discovery tasks. These games are study practice only.
 - Keep the student's and teachers' names out of code, comments and commit messages; the repo is public. Refer to "the teacher". Commits `3bd8b35` and `f3b9531` removed names that had slipped in.
 
