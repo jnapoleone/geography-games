@@ -24,7 +24,7 @@ To preview, serve the repo root, for example with `python3 -m http.server`, and 
 **Base Camp** (`index.html`)
 - `DATA.questions` entries have `deck`, `prompt`, `correct`, `wrong[]`, `hint` and `explain`.
 - `DATA.cards` entries have `deck`, `term` and `def`.
-- `DECKS` lists `u3`, `u2`, `u1` and `mix`. The `mix` quiz is 5 questions from `u3`, 3 from `u2` and 2 from `u1`.
+- `DECKS` lists `mix` (shown as "Exam practice"), `u3`, `u2` and `u1`. The `mix` quiz is 4 questions from `u1`, 3 from `u2` and 3 from `u3`.
 
 **Ids are positional.** An item's id is `deck + "-" + index` in its array (`CARDS.forEach((c,i)=>c.id=c.deck+"-"+i)` and `q.qid = q.deck+"-"+i`). Saved progress and the Sheet depend on these ids, so:
 - Always append new cards and questions at the end of the array.
@@ -33,7 +33,7 @@ To preview, serve the repo root, for example with `python3 -m http.server`, and 
 
 ## Schedule
 
-- Final exams run December 14–17, 2026, one exam a day. The Geography date isn't known yet. Build exam review (Units 1–3 plus anything taught before then) to be ready by early December, weighted by the progress Sheet's misses.
+- Final exams run December 14–17, 2026, one exam a day. The Geography date isn't known yet. Exam review exists: Swipe decks `ex1` and `ex2` plus `u3`, and Base Camp's Exam practice quiz. Add anything taught before the exam to them, and a Rematch deck from the progress Sheet's misses a few days before.
 
 ## Content rules (from the repo's history and comments)
 

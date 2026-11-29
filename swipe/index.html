@@ -131,12 +131,14 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
    Nov 3: Unit 2 test review sheet; Nov 5: The Story of Stuff video. Its worksheet is homework, so its numbers are left out;
    Nov 9-13: natural resources, water, aquaculture video, forestry and fishing. Their worksheets, notebook
    questions and research tasks are homework, so their answers are left out;
-   Nov 24: forestry slides; Nov 26–27: sustainable development, oil and meat; Nov 29: Unit 3 review deck)
+   Nov 24: forestry slides; Nov 26–27: sustainable development, oil and meat; Nov 29: Unit 3 review deck; Nov 30: exam review decks for Units 1 and 2, for the Dec 14–17 exams)
    plus earlier lessons for review. Textbook Apply It!/Viewpoints questions and the tundra handout questions are
    homework, so they are left out. New cards are appended after the old ones so saved progress ids stay stable.
    Real-world examples come from outside the course. Discovery Task 3 questions (Earthquakes Canada site research,
    early warning, building design, badlands) are homework, so they are left out. */
 const DECKS={
+  ex1:{name:"Exam review: Unit 1",sub:"Maps and BOLTS, projections, latitude and longitude, time zones, seasons, plate tectonics"},
+  ex2:{name:"Exam review: Unit 2",sub:"Landform regions, break-move-drop, LOWERN, climate graph math, soil, volcanoes"},
   u3:{name:"Unit 3 review",sub:"Resources, water, forests, fishing and sustainability, all mixed for the test"},
   forest:{name:"Canada's forests",sub:"369 million ha, forest regions, harvesting, invasive insects, wildfires"},
   sd:{name:"Sustainable development",sub:"The three pillars, the SDGs, oil and the greenhouse effect, meat words"},
@@ -160,7 +162,7 @@ const DECKS={
 };
 const L=(deck,topic,h,b,ex,test)=>({t:"learn",deck,topic,h,b,ex,test});
 const Q=(deck,topic,q,opts,a,why,test)=>({t:"check",deck,topic,q,opts,a,why,test});
-const T=true,LG="Oct 20 lesson",LP="Oct 21 lesson",LS="Oct 22 lesson",LCR="Oct 26 lesson",LPM="Oct 30 lesson",LT="Nov 3 review",LW="Rematch",LSS="Nov 5 lesson",LR="Nov 9 lesson",LWA="Nov 11 lesson",LAQ="Nov 12 lesson",LFF="Nov 13 lesson",LFO="Nov 24 lesson",LSD="Nov 26 lesson",LME="Nov 27 lesson",LU3="Unit 3 review";
+const T=true,LG="Oct 20 lesson",LP="Oct 21 lesson",LS="Oct 22 lesson",LCR="Oct 26 lesson",LPM="Oct 30 lesson",LT="Nov 3 review",LW="Rematch",LSS="Nov 5 lesson",LR="Nov 9 lesson",LWA="Nov 11 lesson",LAQ="Nov 12 lesson",LFF="Nov 13 lesson",LFO="Nov 24 lesson",LSD="Nov 26 lesson",LME="Nov 27 lesson",LU3="Unit 3 review",LEX="Exam review";
 
 const CARDS=[
 /* ===== EARTHQUAKES ===== */
@@ -644,7 +646,99 @@ Q("u3","Sustainability","A town's only mill closes and families move away. Which
 Q("u3","Sustainability","Which plan best fits sustainable development?",["Setting fish catches below what the stock can replace each year","Catching as much cod as possible while prices are high","Clear cutting a forest and paving it","Pumping an aquifer until it's dry"],0,"Sustained yield keeps the resource for future generations.",LU3),
 Q("u3","Sustainability","Sustainable development comes from which 1987 UN report?",["The Brundtland Report","The Walkerton Report","The 17 SDGs","The Story of Stuff"],0,"Meet today's needs without hurting future generations'.",LU3),
 Q("u3","Sustainability","Meat grown from real animal cells in a tank is…",["Cultivated (lab-grown) meat","Plant-based meat","Factory farming","Aquaculture"],0,"Plant-based meat is made from plants.",LU3),
-Q("u3","Sustainability","Why was the Churchill Falls deal so bad for Newfoundland?",["Labrador's power was sold at a fixed price until 2041, and Hydro-Québec resells it for far more","Newfoundland had to pay Quebec for water","The dam was never built","Ottawa took all the money"],0,"About $20 million a year for Newfoundland vs about $800 million for Hydro-Québec (1996).",LU3)
+Q("u3","Sustainability","Why was the Churchill Falls deal so bad for Newfoundland?",["Labrador's power was sold at a fixed price until 2041, and Hydro-Québec resells it for far more","Newfoundland had to pay Quebec for water","The dam was never built","Ottawa took all the money"],0,"About $20 million a year for Newfoundland vs about $800 million for Hydro-Québec (1996).",LU3),
+/* ===== EXAM REVIEW: UNIT 1 (Nov 30) =====
+   For the Dec 14–17 exams. The progress sheet shows no Unit 1 practice yet, so this covers all of it:
+   maps and BOLTS, projections, latitude and longitude, time zones, seasons, plate tectonics, Canada basics.
+   Built from the Unit 1 notes already in Base Camp. */
+L("ex1","Maps","BOLTS and map types",`<p>Every map needs <b>BOLTS</b>: <b>B</b>order, <b>O</b>rientation (north arrow or compass rose), <b>L</b>egend, <b>T</b>itle, <b>S</b>cale. Plus a <b>source</b>.</p><ul><li>Scale three ways: <b>linear</b> (a bar), <b>statement</b> (1 cm = 100 km), <b>representative fraction</b> (1:50 000)</li><li><b>Political</b> maps show borders and cities. <b>Physical</b> maps show landforms and water. <b>Topographic</b> maps show elevation with <em class="k">contour lines</em></li><li>Blue is <em class="k">only</em> for water</li></ul>`,"Title: at the top, underlined, saying what, where and when.",LEX),
+Q("ex1","Maps","Which part of BOLTS explains what a map's symbols and colours mean?",["Legend","Orientation","Border","Scale"],0,"The legend has its own border and an underlined title.",LEX),
+Q("ex1","Maps","\"1:50 000\" is which kind of scale?",["Representative fraction","Linear","Statement","Contour"],0,"1 unit on the map = 50 000 of the same units on the ground.",LEX),
+Q("ex1","Maps","\"1 cm = 100 km\" is which kind of scale?",["Statement","Linear","Representative fraction","Legend"],0,"It states the scale in words and numbers.",LEX),
+Q("ex1","Maps","A map shows provinces, their borders and capital cities. It's a…",["Political map","Physical map","Topographic map","Climate map"],0,"Political = borders and places people made.",LEX),
+Q("ex1","Maps","Which map shows elevation using contour lines?",["Topographic","Political","Climate","Mercator"],0,"Contour lines join points at the same height.",LEX),
+Q("ex1","Maps","On a map, blue is used only for…",["Water","Borders","Cities","Forests"],0,"And never use white or black as map colours.",LEX),
+L("ex1","Projections","Flattening a round Earth",`<p>A <b>projection</b> flattens the globe onto paper. Every projection <em class="k">distorts</em> shape, area, distance or direction.</p><ul><li><b>Mercator</b>: rectangle from a cylinder. Keeps shapes and compass directions, so it's for <b>navigation</b>. Stretches areas near the poles</li><li><b>Goode Homolosine</b>: the "orange peel". <b>Equal-area</b>, but cuts the oceans apart</li></ul>`,"On a Mercator map Greenland looks as big as Africa, but it's about 14 times smaller.",LEX),
+Q("ex1","Projections","Why do sailors like the Mercator projection?",["It keeps compass directions and shapes","It shows every country at its true size","It has no distortion at all","It's shaped like an orange peel"],0,"Great for navigation, bad for comparing sizes.",LEX),
+Q("ex1","Projections","On a Mercator map Greenland looks as big as Africa. In reality Greenland is…",["About 14 times smaller","About the same size","Bigger","About 2 times smaller"],0,"Mercator stretches land near the poles.",LEX),
+Q("ex1","Projections","Which projection keeps continents their true size by cutting the oceans apart?",["Goode Homolosine","Mercator","Every projection does","None can"],0,"Equal-area, interrupted through the oceans.",LEX),
+L("ex1","Latitude & longitude","Finding any place",`<ul><li><b>Latitude</b>: north or south of the <b>Equator</b>, 0° to 90°. Lines are <b>parallels</b>; they never meet</li><li><b>Longitude</b>: east or west of the <b>Prime Meridian</b> (Greenwich, England), 0° to 180°. Lines are <b>meridians</b>; they meet at the poles</li><li>Write <em class="k">latitude first</em>, then longitude</li><li>1° of latitude ≈ <b>111 km</b>. The Equator is the longest parallel</li></ul>`,"Latitude = ladder: the rungs run side to side, but you climb up and down.",LEX),
+Q("ex1","Latitude & longitude","43.6° N, 79.4° W is…",["The CN Tower, Toronto","The Eiffel Tower, Paris","The Great Pyramid, Egypt","Big Ben, London"],0,"North of the Equator, west of Greenwich.",LEX),
+Q("ex1","Latitude & longitude","In a coordinate like 48.9° N, 2.3° E, which comes first?",["Latitude","Longitude","Either one","The hemisphere"],0,"Latitude (north–south) first, then longitude.",LEX),
+Q("ex1","Latitude & longitude","Lines of longitude are also called…",["Meridians","Parallels","Contours","Equators"],0,"Parallels are latitude: they never meet.",LEX),
+Q("ex1","Latitude & longitude","Where do all the meridians meet?",["At the North and South Poles","At the Equator","At Greenwich","They never meet"],0,"That's why they're farthest apart at the Equator.",LEX),
+Q("ex1","Latitude & longitude","About how far apart are two lines of latitude 1° apart?",["About 111 km","About 15 km","About 1,000 km","About 1 km"],0,"Parallels are evenly spaced.",LEX),
+Q("ex1","Latitude & longitude","A place at 30° S is…",["South of the Equator, in the Southern Hemisphere","North of the Equator","West of Greenwich","On the Prime Meridian"],0,"S = south of the Equator.",LEX),
+L("ex1","Time zones","Time zones in 4 steps",`<p>Earth spins 360° in 24 hours: <b>360 ÷ 24 = 15°</b> per time zone.</p><ol><li>Find each place's GMT offset</li><li>Count the hours between them</li><li>Going <b>east</b>: <em class="k">add</em>. Going <b>west</b>: <em class="k">subtract</em></li><li>Fix the time, and <b>change the day</b> if you pass midnight</li></ol><p>Toronto is <b>GMT −5</b>. Canada has <b>6</b> time zones. <b>Sandford Fleming</b> invented standard time in 1884 for the railways.</p>`,"Barcelona (GMT +1) to Toronto (GMT −5) is 6 hours: 7:00 pm there is 1:00 pm here.",LEX),
+Q("ex1","Time zones","Each time zone is about how many degrees of longitude wide?",["15°","24°","360°","1°"],0,"360° ÷ 24 hours = 15°.",LEX),
+Q("ex1","Time zones","It's noon in Greenwich (GMT). What time is it in Toronto (GMT −5)?",["7:00 am","5:00 pm","5:00 am","Noon"],0,"Toronto is west, so subtract 5 hours.",LEX),
+Q("ex1","Time zones","It's 9:00 pm in Toronto (GMT −5). What time is it in London (GMT 0)?",["2:00 am the next day","4:00 pm the same day","2:00 pm the same day","9:00 pm"],0,"East: add 5 hours. 9 pm + 5 = 2 am, past midnight, so the next day.",LEX),
+Q("ex1","Time zones","A game in Barcelona (GMT +1) starts at 7:00 pm. What time is it in Los Angeles (GMT −8)?",["10:00 am","4:00 am","4:00 pm","1:00 pm"],0,"From +1 to −8 is 9 hours west: 7 pm − 9 = 10 am.",LEX),
+Q("ex1","Time zones","A show starts at 8:00 pm in Vancouver (Pacific time). What time is it in Toronto (Eastern)?",["11:00 pm","5:00 pm","9:00 pm","10:00 pm"],0,"Pacific to Eastern is 3 hours east: add 3.",LEX),
+Q("ex1","Time zones","You fly west across the International Date Line. The date…",["Goes forward a day","Goes back a day","Stays the same","Goes forward an hour"],0,"Crossing going west: add a day. Going east: lose a day.",LEX),
+Q("ex1","Time zones","Why did Sandford Fleming invent standard time?",["Railways couldn't keep schedules when every town set its own time","To make summer evenings longer","So ships could find longitude","To match the seasons"],0,"Standard time came in 1884.",LEX),
+Q("ex1","Time zones","How many time zones does Canada have?",["6","4","5","24"],0,"Pacific, Mountain, Central, Eastern, Atlantic, Newfoundland.",LEX),
+L("ex1","Seasons","Why we have seasons",`<p>Earth's axis is <b>tilted about 23.5°</b>. The hemisphere tilted <em class="k">toward</em> the Sun gets <b>direct rays</b> (heat on a small area) and <b>longer days</b>.</p><ul><li><b>June 21</b>: summer solstice, longest day in Canada</li><li><b>December 21</b>: winter solstice, shortest day</li><li><b>March 21</b> and <b>September 23</b>: equinoxes, day and night equal</li><li>Earth is <em class="k">closest</em> to the Sun in <b>January</b>, so distance isn't the cause</li></ul>`,"Seasons are opposite in the Southern Hemisphere: Christmas in Australia is in summer.",LEX),
+Q("ex1","Seasons","What causes the seasons?",["Earth's axis is tilted about 23.5°","Earth gets closer to the Sun in summer","The Sun gets hotter in summer","The Moon blocks sunlight in winter"],0,"Earth is actually closest to the Sun in January.",LEX),
+Q("ex1","Seasons","Why does summer sunlight feel stronger?",["Direct rays concentrate heat on a small area, and days are longer","The Sun is closer","There are fewer clouds every summer","Indirect rays spread more heat"],0,"Direct = straight on = concentrated.",LEX),
+Q("ex1","Seasons","June 21 in Canada is the…",["Summer solstice, the longest day","Winter solstice, the shortest day","Spring equinox","Autumnal equinox"],0,"The Northern Hemisphere tilts toward the Sun.",LEX),
+Q("ex1","Seasons","On which days are day and night equal?",["The equinoxes, March 21 and September 23","The solstices, June 21 and December 21","January 1 and July 1","Every day at the Equator only"],0,"Equi-nox = equal night.",LEX),
+Q("ex1","Seasons","Christmas in Australia falls in…",["Summer","Winter","Spring","Fall"],0,"The Southern Hemisphere tilts toward the Sun in December.",LEX),
+L("ex1","Plate tectonics","Moving continents",`<p><b>Alfred Wegener</b> (1912): the continents were once one supercontinent, <b>Pangaea</b>. His evidence: the puzzle fit, matching fossils and rocks, glacial scratches, coal in Antarctica. His problem: he <em class="k">couldn't explain what moved them</em>.</p><p>The answer: the rigid <b>lithosphere</b> (the plates) floats on the soft <b>asthenosphere</b>, pushed by <b>convection currents</b>.</p><ul><li><b>Divergent</b>: apart, new sea floor (Mid-Atlantic Ridge)</li><li><b>Convergent</b>: together, subduction, volcanoes, mountains</li><li><b>Transform</b>: sliding past, earthquakes, no volcanoes (San Andreas)</li></ul>`,"",LEX),
+Q("ex1","Plate tectonics","What was the big hole in Wegener's continental drift theory?",["He couldn't explain what force moved the continents","He had no fossil evidence","The continents didn't fit together","He thought Earth was flat"],0,"Convection currents in the mantle filled the gap later.",LEX),
+Q("ex1","Plate tectonics","Coal is found in Antarctica. What did that tell Wegener?",["Antarctica was once warm enough for swamps and forests","Antarctica has always been frozen","Coal forms in ice","Someone brought it there"],0,"Coal comes from ancient plants, so Antarctica must have moved.",LEX),
+Q("ex1","Plate tectonics","What actually moves the plates?",["Convection currents in the mantle","The Moon's pull","Ocean waves","Earth's tilt"],0,"Hot rock rises, cools and sinks in a loop.",LEX),
+Q("ex1","Plate tectonics","The tectonic plates are made of the…",["Lithosphere","Asthenosphere","Inner core","Atmosphere"],0,"Rigid crust plus the top of the mantle, floating on the asthenosphere.",LEX),
+Q("ex1","Plate tectonics","Two ocean plates collide and a chain of volcanic islands forms, like Japan. That's a…",["Volcanic island arc","Mid-ocean ridge","Transform fault","Rift valley"],0,"Oceanic–oceanic convergence.",LEX),
+Q("ex1","Plate tectonics","Plates slide past each other, causing earthquakes but no volcanoes. Which boundary?",["Transform","Divergent","Convergent","Subduction"],0,"Like the San Andreas Fault.",LEX),
+Q("ex1","Plate tectonics","The Ring of Fire circles which ocean?",["Pacific","Atlantic","Arctic","Indian"],0,"A ring of earthquakes and volcanoes.",LEX),
+L("ex1","Canada","Canada basics",`<ul><li><b>10 provinces, 3 territories</b>. Second-largest country (after Russia)</li><li>Biggest by area: <b>Quebec</b>, then Ontario. Most people: <b>Ontario</b>, then Quebec</li><li>Newest province: <b>Newfoundland and Labrador</b> (1949). Newest territory: <b>Nunavut</b> (1999), capital <b>Iqaluit</b></li><li>Great Lakes: <b>HOMES</b>: Huron, Ontario, Michigan, Erie, Superior. The <b>St. Lawrence</b> carries them to the Atlantic</li></ul>`,"",LEX),
+Q("ex1","Canada","Which is Canada's newest territory?",["Nunavut (1999)","Yukon","Northwest Territories","Newfoundland and Labrador"],0,"Its capital is Iqaluit.",LEX),
+Q("ex1","Canada","Which was the last province to join Canada?",["Newfoundland and Labrador (1949)","British Columbia","Alberta","Prince Edward Island"],0,"1949.",LEX),
+Q("ex1","Canada","Which province is largest by area?",["Quebec","Ontario","British Columbia","Nunavut"],0,"Ontario is second. Nunavut is a territory.",LEX),
+/* ===== EXAM REVIEW: UNIT 2 (Nov 30) =====
+   For the Dec 14–17 exams. Aimed at every Unit 2 item the progress sheet shows missed: deposition and
+   glacier deposits, the Continental Divide, Hudson Bay Lowland, region resources, climate types and
+   graph math, LOWERN (relief, near water, westerlies), soil horizons, volcano types, feedback loops.
+   New wording, not repeats of the missed cards. */
+L("ex2","Regions","The seven regions and what they hold",`<ul><li><b>Canadian Shield</b>: oldest, bare rock and lakes. <em class="k">Minerals</em>: nickel, uranium, gold, copper, zinc</li><li><b>Hudson Bay Lowland</b>: swampy plain sitting in a <em class="k">dip on the Shield</em></li><li><b>Interior Plains</b>: the Prairies. <em class="k">Potash, coal, oil</em>, farming, sloughs</li><li><b>Cordillera</b>: youngest mountains. The Rockies' <b>Continental Divide</b> splits water west or east</li><li><b>Arctic Lands</b>: Innuitian Mountains (second-youngest), nunataks, pingos</li><li><b>Great Lakes–St. Lawrence Lowlands</b>: most people and farmland, the Niagara Escarpment</li><li><b>Appalachian Uplands</b>: old, worn-down mountains, Gros Morne</li></ul>`,"Can Cool Iguanas Have Arctic Green Apples?",LEX),
+Q("ex2","Regions","A Sudbury mine digs nickel and copper. Which region is it in?",["Canadian Shield","Interior Plains","Cordillera","Hudson Bay Lowland"],0,"The Shield is Canada's mineral storehouse.",LEX),
+Q("ex2","Regions","A Saskatchewan mine digs potash. Which region?",["Interior Plains","Canadian Shield","Appalachian Uplands","Arctic Lands"],0,"Potash, coal and oil come from the Plains' sedimentary rock.",LEX),
+Q("ex2","Regions","Flat, wet, swampy land around Hudson Bay, sitting in a hollow in the Shield, is the…",["Hudson Bay Lowland","Interior Plains","Arctic Lowlands","Great Lakes–St. Lawrence Lowlands"],0,"Glaciers retreated and left sediment in the dip.",LEX),
+Q("ex2","Regions","Rain on one side of the Rocky Mountain peaks flows to the Pacific; on the other side it flows east. That dividing line is the…",["Continental Divide","Niagara Escarpment","Rain shadow","Canadian Shield"],0,"The high peaks decide which way the water goes.",LEX),
+Q("ex2","Regions","Which region has the most people and the most farmland?",["Great Lakes–St. Lawrence Lowlands","Interior Plains","Canadian Shield","Cordillera"],0,"Flat, fertile land shaped by glaciers.",LEX),
+Q("ex2","Regions","Old, rounded, worn-down mountains in Newfoundland and the Maritimes are the…",["Appalachian Uplands","Cordillera","Innuitian Mountains","Canadian Shield"],0,"Gros Morne National Park is here.",LEX),
+Q("ex2","Regions","Which mountains are Canada's second-youngest?",["The Innuitian Mountains in the Arctic","The Appalachians","The Rockies","The Laurentians"],0,"The Cordillera is youngest; the Innuitian is next.",LEX),
+L("ex2","Break, move, drop","Weathering → erosion → deposition",`<ul><li><b>Weathering</b>: rock breaks down <em class="k">where it sits</em> (ice in cracks, roots, acid rain)</li><li><b>Erosion</b>: the pieces are <em class="k">carried away</em> by water, ice or wind</li><li><b>Deposition</b>: they're <em class="k">dropped</em> somewhere new, usually when the water or wind slows</li></ul><p><b>Water sorts</b> (heavy first, fine last). <b>Ice dumps</b>: glacial till is a jumble. Still meltwater lakes leave flat, fine, rich soil.</p>`,"Break, move, drop.",LEX),
+Q("ex2","Break, move, drop","A fast stream enters a calm lake, slows down and leaves a fan of sand. That's…",["Deposition","Erosion","Weathering","Glaciation"],0,"Slowing water drops what it carries.",LEX),
+Q("ex2","Break, move, drop","Waves pick up sand and carry it along the beach. That's…",["Erosion","Deposition","Weathering","Compaction"],0,"Carried away = erosion.",LEX),
+Q("ex2","Break, move, drop","A tree's roots grow into a crack and split a rock that stays where it is. That's…",["Weathering","Erosion","Deposition","Subduction"],0,"Broken down in place = weathering.",LEX),
+Q("ex2","Break, move, drop","A road cut shows big boulders, sand and clay all mixed with no layers. What left it?",["A glacier","A slow river","Wind","A still lake"],0,"Ice dumps everything together, unsorted: till.",LEX),
+Q("ex2","Break, move, drop","Deep, flat, fine-grained farm soil in southern Ontario was most likely left by…",["Still meltwater lakes after the ice age","A fast mountain river","A volcano","Wind from the Prairies"],0,"Still water lets the finest material settle.",LEX),
+L("ex2","Climate","LOWERN and climate types",`<p>Six climate factors: <b>L</b>atitude, <b>O</b>cean currents, <b>W</b>ind and air pressure, <b>E</b>levation, <b>R</b>elief, <b>N</b>ear water.</p><ul><li><b>Relief</b>: moist air rises up the <b>windward</b> side and drops rain; the <b>leeward</b> side is a dry <b>rain shadow</b></li><li><b>Near water</b>: oceans make <b>maritime</b> climates, mild with small ranges. Inland is <b>continental</b>, with huge ranges</li><li><b>Westerlies</b> push Canada's weather <em class="k">west to east</em></li></ul><p><b>Continental</b>: range over 25 °C <em class="k">and</em> precipitation under 1000 mm. <b>Maritime</b>: range under 25 °C and over 1000 mm. <b>Modified</b>: one rule but not the other.</p>`,"Halifax = maritime. Winnipeg = continental.",LEX),
+Q("ex2","Climate","A town sits on the leeward side of the Coast Mountains and gets little rain. Which LOWERN factor?",["Relief","Latitude","Ocean currents","Elevation"],0,"The mountains wring the rain out first: a rain shadow.",LEX),
+Q("ex2","Climate","Saskatoon has hot summers and bitter winters. Which factor explains the huge range best?",["Near water: it's far from any ocean","Latitude only","Ocean currents","Relief"],0,"Far from water = continental.",LEX),
+Q("ex2","Climate","Halifax sits right on the Atlantic. Expect its climate to be…",["Maritime: milder, smaller range, more precipitation","Continental: huge range, dry","Arctic","Exactly like Winnipeg's"],0,"Water warms and cools slowly, evening out temperatures.",LEX),
+Q("ex2","Climate","A storm hits Vancouver today. Where is it most likely to go next?",["East, toward Calgary","West, out to sea","Straight north","South to Mexico"],0,"The westerlies push weather west to east.",LEX),
+Q("ex2","Climate","Why is it colder at the top of a mountain?",["Rising air expands and cools","It's closer to space, which is cold","The Sun can't reach it","Snow makes the air cold"],0,"Elevation: the higher, the colder.",LEX),
+Q("ex2","Climate","Why does Newfoundland get about 100 foggy days a year?",["The cold Labrador Current meets the warm Gulf Stream","It's at a high elevation","The westerlies bring fog from BC","It has no wind"],0,"Ocean currents: warm and cold water meeting makes fog.",LEX),
+L("ex2","Climate graphs","Climate graph math",`<ul><li><b>Range</b> = warmest − coldest (minus a negative = plus)</li><li><b>Average</b> = add all 12 temperatures ÷ 12</li><li><b>Total precipitation</b> = add all 12 bars</li><li><b>Growing season</b> = add the <em class="k">days</em> in every month at <b>6 °C or warmer</b></li><li><b>Snowfall equivalent</b> = add precipitation for months at <b>0 °C or colder</b>, × 10</li><li>Temperature is a <b>red line</b>; precipitation is <b>blue bars</b>. Winter = Dec, Jan, Feb</li></ul>`,"Zero for snow, six for growing.",LEX),
+Q("ex2","Climate graphs","Warmest month 19 °C, coldest −11 °C. What's the range?",["30 °C","8 °C","−30 °C","11 °C"],0,"19 − (−11) = 19 + 11 = 30.",LEX),
+Q("ex2","Climate graphs","Range 30 °C and 600 mm of precipitation. Climate type?",["Continental","Maritime","Modified","Arctic"],0,"Range over 25 and under 1000 mm: both continental rules.",LEX),
+Q("ex2","Climate graphs","Range 12 °C and 1500 mm of precipitation. Climate type?",["Maritime","Continental","Modified","Desert"],0,"Range under 25 and over 1000 mm: both maritime rules.",LEX),
+Q("ex2","Climate graphs","Range 28 °C and 1150 mm of precipitation. Climate type?",["Modified","Continental","Maritime","Tundra"],0,"Continental range but maritime precipitation: one rule each.",LEX),
+Q("ex2","Climate graphs","June to September are the only months at 6 °C or warmer. How long is the growing season?",["122 days","4 months","153 days","92 days"],0,"30 + 31 + 31 + 30 = 122 days. Count days, not months.",LEX),
+Q("ex2","Climate graphs","December, January and February are the only months at 0 °C or colder, with 40, 35 and 30 mm. Snowfall equivalent?",["1050 mm","105 mm","35 mm","10 500 mm"],0,"(40 + 35 + 30) × 10 = 1050 mm.",LEX),
+Q("ex2","Climate graphs","On a climate graph, which shows temperature?",["A red line","Blue bars","White bars","Green shading"],0,"Precipitation is blue bars; snow months are white.",LEX),
+L("ex2","Soil & landscape","Soil, plants and the land fit together",`<p>Soil horizons, top to bottom: <b>O</b> organic → <b>A</b> topsoil → <b>E</b> leached (minerals <em class="k">exit</em>) → <b>B</b> subsoil (minerals <em class="k">build up</em>) → <b>C</b> broken-down parent rock → <b>R</b> bedrock.</p><ul><li><b>Interior Plains</b>: too dry for most trees → grassland</li><li><b>Canadian Shield</b>: glaciers scraped the soil away → little farmland, lots of mining</li></ul>`,"Old Apes Eat Bananas, Coconuts, Raisins.",LEX),
+Q("ex2","Soil & landscape","Minerals washed down from the layers above pile up in which horizon?",["B","A","E","O"],0,"B = build up. E = exit.",LEX),
+Q("ex2","Soil & landscape","Which horizon is broken-down parent rock just above bedrock?",["C","B","A","O"],0,"C sits on R (bedrock).",LEX),
+Q("ex2","Soil & landscape","Why are the Prairies mostly grassland, not forest?",["It's too dry for most trees","The soil is frozen all year","Glaciers removed all the soil","It's too rocky"],0,"Dry climate → grassland → dark, dry-climate soil.",LEX),
+Q("ex2","Soil & landscape","Why does the Canadian Shield have so little farmland?",["Glaciers scraped away its soil, leaving bare rock","It's too hot","It's all swamp","It's too flat"],0,"Great for mining, poor for farming.",LEX),
+Q("ex2","Volcanoes","A wide, gently sloping volcano like Mauna Loa is built by…",["Runny, low-silica lava","Thick, high-silica lava","Layers of ash only","Glaciers"],0,"Low silica = runny = flows far = gentle shield volcano.",LEX),
+Q("ex2","Volcanoes","A huge eruption empties the magma chamber and the volcano's roof collapses into a bowl. That bowl is a…",["Caldera","Crater lake only","Stratovolcano","Shield volcano"],0,"Crater Lake in Oregon fills one.",LEX),
+Q("ex2","Rock cycle","Which turns igneous rock straight into metamorphic rock?",["Heat and pressure","Melting and cooling","Weathering and erosion","Compaction of sediment"],0,"Metamorphic = changed by heat and pressure.",LEX),
+Q("ex2","Feedback loop","In a \"positive\" feedback loop, positive means…",["The change keeps making itself bigger","The change is good for the planet","The change stops itself","Nothing changes"],0,"Warming → permafrost thaws → more gases → more warming.",LEX)
 
 ];
 CARDS.forEach((c,i)=>c.id=c.deck+"-"+i);
@@ -746,7 +840,7 @@ function start(deck){
   feed.scrollTop=0;document.getElementById("deckname").textContent=deckLabel(deck);
   hint.style.opacity=1;updateCount();closeSheet();
   if(!started){started=true;S.sessions++;S.first=S.first||new Date().toISOString();S.last=new Date().toISOString();save()}
-  if(!PM()){try{localStorage.setItem(KEY+".deck7",deck)}catch(e){}}
+  if(!PM()){try{localStorage.setItem(KEY+".deck8",deck)}catch(e){}}
   window.Sync&&Sync.log("start",deck);
 }
 feed.addEventListener("scroll",()=>{clearTimeout(feed._t);feed._t=setTimeout(updateCount,60)},{passive:true});
@@ -787,7 +881,7 @@ document.getElementById("statsbtn").onclick=()=>{
   st.hidden=false;
 };
 
-let first="u3";try{const d=localStorage.getItem(KEY+".deck7");if(d&&(DECKS[d]))first=d}catch(e){}
+let first="ex1";try{const d=localStorage.getItem(KEY+".deck8");if(d&&(DECKS[d]))first=d}catch(e){}
 start(first);
 </script>
 </body>
