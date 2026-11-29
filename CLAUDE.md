@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Study games for one student's Grade 9 Geography course (Ontario CGC1D), served as a static site on GitHub Pages (`.nojekyll` at the root). There is no build, package manager, linter or test suite. Every page is a single self-contained HTML file with inline CSS and JS.
 
-- `index.html`: Geo Review Base Camp, with 10-question quizzes and flip flashcards for Units 1 and 2.
+- `index.html`: Geo Review Base Camp, with 10-question quizzes and flip flashcards for Units 1, 2 and 3.
 - `swipe/index.html`: Geo Swipe, a phone-first vertical card feed with lesson-by-lesson decks. Most new content goes here.
 - `sync.js`: shared by both pages. It handles progress sync and parent mode.
 - `sync/Code.gs`: the Apps Script receiver pasted into the private progress Sheet. It isn't served by the site.
@@ -24,7 +24,7 @@ To preview, serve the repo root, for example with `python3 -m http.server`, and 
 **Base Camp** (`index.html`)
 - `DATA.questions` entries have `deck`, `prompt`, `correct`, `wrong[]`, `hint` and `explain`.
 - `DATA.cards` entries have `deck`, `term` and `def`.
-- `DECKS` lists `u1`, `u2` and `mix`. The `mix` quiz is 7 questions from `u2` and 3 from `u1`.
+- `DECKS` lists `u3`, `u2`, `u1` and `mix`. The `mix` quiz is 5 questions from `u3`, 3 from `u2` and 2 from `u1`.
 
 **Ids are positional.** An item's id is `deck + "-" + index` in its array (`CARDS.forEach((c,i)=>c.id=c.deck+"-"+i)` and `q.qid = q.deck+"-"+i`). Saved progress and the Sheet depend on these ids, so:
 - Always append new cards and questions at the end of the array.
