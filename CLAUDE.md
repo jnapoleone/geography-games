@@ -1,0 +1,48 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Study games for one student's Grade 9 Geography course (Ontario CGC1D), served as a static site on GitHub Pages (`.nojekyll` at the root). There is no build, package manager, linter or test suite. Every page is a single self-contained HTML file with inline CSS and JS.
+
+- `index.html`: Geo Review Base Camp, with 10-question quizzes and flip flashcards for Units 1 and 2.
+- `swipe/index.html`: Geo Swipe, a phone-first vertical card feed with lesson-by-lesson decks. Most new content goes here.
+- `sync.js`: shared by both pages. It handles progress sync and parent mode.
+- `sync/Code.gs`: the Apps Script receiver pasted into the private progress Sheet. It isn't served by the site.
+
+To preview, serve the repo root, for example with `python3 -m http.server`, and open `/` and `/swipe/`. `sync.js` works out the app name from whether the path contains `/swipe/`, so serve from the root rather than opening the files directly.
+
+## Content model
+
+**Swipe** (`swipe/index.html`)
+- `DECKS` maps a deck key to its name and subtitle.
+- `CARDS` is one flat array built with `L(deck, topic, heading, bodyHtml, example, test)` for explainer cards and `Q(deck, topic, question, options, answerIndex, why, test)` for quick checks.
+- The last argument labels which lesson or test the card is from. Files define shared label constants such as `LS` and `LW` for this.
+- Missed checks get queued again a few cards later. The `missed` pseudo-deck replays them.
+
+**Base Camp** (`index.html`)
+- `DATA.questions` entries have `deck`, `prompt`, `correct`, `wrong[]`, `hint` and `explain`.
+- `DATA.cards` entries have `deck`, `term` and `def`.
+- `DECKS` lists `u1`, `u2` and `mix`. The `mix` quiz is 7 questions from `u2` and 3 from `u1`.
+
+**Ids are positional.** An item's id is `deck + "-" + index` in its array (`CARDS.forEach((c,i)=>c.id=c.deck+"-"+i)` and `q.qid = q.deck+"-"+i`). Saved progress and the Sheet depend on these ids, so:
+- Always append new cards and questions at the end of the array.
+- Never reorder, insert into the middle of, or delete existing items.
+- Fix the wording of an existing item in place.
+
+## Content rules (from the repo's history and comments)
+
+- Content follows the teacher's slides, handouts, textbook pages and videos. The comment block above `DECKS` in Swipe logs which lessons are covered. Update it when you add a lesson.
+- Leave out answers to anything that is homework or gets handed in: worksheets, notebook questions, Apply It!/Viewpoints questions, research and discovery tasks. These games are study practice only.
+- Keep the student's name out of code, comments and commit messages. Commits `3bd8b35` and `f3b9531` removed names that had slipped in.
+
+## Progress sync and parent mode (`sync.js`)
+
+- Both pages load `sync.js?v=N`. When you change `sync.js`, bump `N` in **both** `index.html` and `swipe/index.html` so devices don't keep a cached old copy.
+- The pages call `Sync.log(kind, item, result, value)` with kinds such as `open`, `start`, `answer` and `finish`. Every field must match the strict patterns in `sync/Code.gs` (`WORD` / `LONG_WORD`: letters, digits and `_.:-` only), or the Sheet drops the row. That's why scores are sent as `"7of10"` and topics are slugified.
+- Only a random device id, item ids, right/wrong, scores and timestamps are sent. Never send a name or anything the student typed.
+- Events queue in localStorage (`geoSync.*`) and are flushed in batches. On first run, `backfill()` copies existing local progress from the `geoSwipe.v1` and `geo-best` keys. Renaming those localStorage keys breaks the backfill and resets saved progress.
+- `sync/Code.gs` is add-only on purpose: it has `doPost` only, no `doGet`, and nothing that reads the Sheet back. Keep it that way.
+- Sync is off while `ENDPOINT` is empty.
+- Parent mode (`window.Parent`) is switched on from Swipe's parent panel and shared by both pages. While it's on, nothing is sent and neither page saves progress: both stores check `Parent.on()` before writing. It turns itself off after 30 minutes with no taps. Any new code that saves state must check `Parent.on()` the same way.
