@@ -4,7 +4,7 @@ Study games for Grade 9 Geography (CGC1D).
 
 ## Geo Review Base Camp
 
-`index.html` is a quiz and flashcard site for Unit 1 (maps, latitude and longitude, time zones, seasons, plate tectonics) and Unit 2 (landform regions of Canada, weather and climate, climate graphs).
+`index.html` is a quiz and flashcard site for Unit 1 (maps, latitude and longitude, time zones, seasons, plate tectonics), Unit 2 (landform regions of Canada, weather and climate, climate graphs) and Unit 3 (natural resources, water, forestry and fishing, Canada's forests, sustainable development). Mixed review is mostly Unit 3, with Units 1 and 2 mixed in.
 
 - Quizzes are 10 questions. Missed questions come back at the end until they're answered correctly.
 - Flashcards: tap to flip, then mark each card "Got it" or "Again".
@@ -12,7 +12,7 @@ Study games for Grade 9 Geography (CGC1D).
 
 ## Geo Swipe
 
-`swipe/index.html` is a phone-first card feed (same format as English Swipe) with decks for the Oct 20–22 lessons (glaciers, population patterns, soil, vegetation and the tundra), the Oct 16 lesson (earthquakes, volcanoes, the rock cycle), and two review decks that mix in Units 1 and 2.
+`swipe/index.html` is a phone-first card feed (same format as English Swipe) with a deck for each lesson from Oct 16 to Nov 27 (earthquakes and volcanoes through forests and sustainable development), a Unit 3 review deck for test prep, Unit 2 test prep, Rematch decks built from the progress Sheet, and mixed review decks.
 
 - Swipe up through explainer cards and quick checks. Missed checks come back a few cards later.
 - "Ones I've missed" replays only the questions answered wrong.

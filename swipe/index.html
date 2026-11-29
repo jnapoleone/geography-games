@@ -130,12 +130,14 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
    Oct 26: climate region discussion, textbook Figure 3-11; Oct 29-30: Pump preview questions and documentary;
    Nov 3: Unit 2 test review sheet; Nov 5: The Story of Stuff video. Its worksheet is homework, so its numbers are left out;
    Nov 9-13: natural resources, water, aquaculture video, forestry and fishing. Their worksheets, notebook
-   questions and research tasks are homework, so their answers are left out)
+   questions and research tasks are homework, so their answers are left out;
+   Nov 24: forestry slides; Nov 26–27: sustainable development, oil and meat; Nov 29: Unit 3 review deck)
    plus earlier lessons for review. Textbook Apply It!/Viewpoints questions and the tundra handout questions are
    homework, so they are left out. New cards are appended after the old ones so saved progress ids stay stable.
    Real-world examples come from outside the course. Discovery Task 3 questions (Earthquakes Canada site research,
    early warning, building design, badlands) are homework, so they are left out. */
 const DECKS={
+  u3:{name:"Unit 3 review",sub:"Resources, water, forests, fishing and sustainability, all mixed for the test"},
   forest:{name:"Canada's forests",sub:"369 million ha, forest regions, harvesting, invasive insects, wildfires"},
   sd:{name:"Sustainable development",sub:"The three pillars, the SDGs, oil and the greenhouse effect, meat words"},
   res:{name:"Canada's resources",sub:"Renewable vs non-renewable, where resources are, who decides"},
@@ -158,7 +160,7 @@ const DECKS={
 };
 const L=(deck,topic,h,b,ex,test)=>({t:"learn",deck,topic,h,b,ex,test});
 const Q=(deck,topic,q,opts,a,why,test)=>({t:"check",deck,topic,q,opts,a,why,test});
-const T=true,LG="Oct 20 lesson",LP="Oct 21 lesson",LS="Oct 22 lesson",LCR="Oct 26 lesson",LPM="Oct 30 lesson",LT="Nov 3 review",LW="Rematch",LSS="Nov 5 lesson",LR="Nov 9 lesson",LWA="Nov 11 lesson",LAQ="Nov 12 lesson",LFF="Nov 13 lesson",LFO="Nov 24 lesson",LSD="Nov 26 lesson",LME="Nov 27 lesson";
+const T=true,LG="Oct 20 lesson",LP="Oct 21 lesson",LS="Oct 22 lesson",LCR="Oct 26 lesson",LPM="Oct 30 lesson",LT="Nov 3 review",LW="Rematch",LSS="Nov 5 lesson",LR="Nov 9 lesson",LWA="Nov 11 lesson",LAQ="Nov 12 lesson",LFF="Nov 13 lesson",LFO="Nov 24 lesson",LSD="Nov 26 lesson",LME="Nov 27 lesson",LU3="Unit 3 review";
 
 const CARDS=[
 /* ===== EARTHQUAKES ===== */
@@ -599,7 +601,50 @@ Q("sd","Meat words","Which greenhouse gas do cattle burp out?",["Methane","Oxyge
 Q("sd","Meat words","Antibiotic resistance happens when…",["Overused antibiotics let bacteria evolve so the drugs stop working","Animals refuse to take medicine","People stop eating meat","Antibiotics get stronger over time"],0,"The survivors multiply.",LME),
 Q("sd","Meat words","Real animal cells grown in a tank, not on a farm, are…",["Cultivated (lab-grown) meat","Plant-based meat","Aquaculture","Free-range meat"],0,"Plant-based is made from plants.",LME),
 Q("sd","Links","Which is the best example of sustainable development?",["Logging only as much as grows back each year","Fishing cod until it runs out","Clear cutting with no replanting","Pumping an aquifer dry"],0,"Sustained yield (Nov 13) = sustainable development in action.",LSD),
-Q("sd","Links","The cod collapse broke which pillar first?",["Environment, and then the economy and towns","Only the economy","None of them","Only society"],0,"All three pillars are linked: the fish went, then the jobs, then the towns.",LSD)
+Q("sd","Links","The cod collapse broke which pillar first?",["Environment, and then the economy and towns","Only the economy","None of them","Only society"],0,"All three pillars are linked: the fish went, then the jobs, then the towns.",LSD),
+/* ===== UNIT 3 REVIEW (Nov 29) =====
+   Mixed test prep for Nov 9–27: resources, water, forestry & fishing, forests, sustainable development.
+   Built from the cards above, with extra weight on the progress sheet's misses (what keeps a resource
+   renewable, recycling, the water table) and on the forest, fishing and sustainability decks not tried yet.
+   No worksheet, essay or presentation answers. */
+L("u3","Big picture","Unit 3 in one line",`<p><b>Resources</b> → only stay <b>renewable</b> if managed → <b>sustained yield</b>: take no more than grows back → <b>sustainable development</b>: now <em class="k">and</em> later, balancing <b>environment</b>, <b>society</b> and <b>economy</b>.</p><p>Every case in the unit fits this chain: cod, forests, water, oil.</p>`,"Cod: taken faster than it grew back, so a renewable resource ran out.",LU3),
+Q("u3","Renewable","Fish, forests and water are renewable. When do they stop acting renewable?",["When we take them faster than they grow back or refill","Never: renewable means it can't run out","Only when they're recycled","When the government owns them"],0,"Renewable is a promise, not a guarantee. The cod proved it.",LU3),
+Q("u3","Renewable","Which of these is NOT renewable?",["Soil","Fish","Forests","River water"],0,"A thin layer of soil takes hundreds of years to form.",LU3),
+Q("u3","Renewable","Why isn't a recycled plastic bottle a renewable resource?",["It's still made from oil, which doesn't grow back","Because plastic can't be recycled","Because it's too light","It is renewable once it's recycled"],0,"Recycling ≠ renewable. Recycled plastic is still oil.",LU3),
+Q("u3","Renewable","Non-renewable means a resource…",["Takes longer than a human lifetime to renew, or never renews","Is owned by the government","Can only be used once a year","Is found underground"],0,"Longer than a lifetime counts as non-renewable, like oil or soil.",LU3),
+L("u3","Numbers","Numbers to know",`<ul><li><b>97 · 3 · 0.3</b>: salt water · fresh water · fresh water in lakes, rivers and swamps</li><li><b>20 / 7</b>: Canada's share of the world's fresh water / of the renewable kind</li><li><b>369 million ha</b> of forest: <b>9%</b> of the world's forest, <b>24%</b> of its boreal</li><li><b>90%+</b> of forest is Crown (public) land</li><li><b>1977</b>: 200-nautical-mile limit · <b>1992</b>: cod moratorium</li><li><b>17</b> SDGs, set in <b>2015</b>, due <b>2030</b></li></ul>`,"9 is all forest, 24 is boreal: the bigger number is the narrower one.",LU3),
+Q("u3","Water","Canada has about 20% of the world's fresh water. Why could it still run short?",["Only 7% is renewable, and most drains north, away from people","It's all salt water","Other countries own most of it","It evaporates every summer"],0,"20 / 7, and the rivers flow toward the Arctic.",LU3),
+Q("u3","Water","Under the ground, below the water table, the gaps in soil and rock are…",["All full of water","Dry","Full of oil","Frozen solid"],0,"The water table is the top of the saturated zone. Wells reach below it.",LU3),
+Q("u3","Water","A well pumps water from an underground reservoir. That reservoir is an…",["Aquifer","Glacier","Estuary","Ecumene"],0,"Aquifer: water held in rock and gravel underground.",LU3),
+Q("u3","Water","A farm sprays river water on its crops and most of it evaporates. That's…",["Consumption: it doesn't go back to the river","Withdrawal: it goes back","Neither","Desertification"],0,"Can't come back = consumption.",LU3),
+Q("u3","Water","P = 100 mm and PET = 2,500 mm. Is it hyperarid?",["Yes: 0.04 is under 0.05","No: 25 is far over 0.05","No: you need temperature","Yes: anything under 1 is hyperarid"],0,"Aridity index = P ÷ PET = 100 ÷ 2,500 = 0.04.",LU3),
+Q("u3","Water","What did Walkerton (2000) show about Canada's water?",["Even a water-rich country can poison its water if it isn't managed and tested","Canada has run out of water","Groundwater is always safe","Only lakes can be polluted"],0,"Manure, heavy rain and faked chlorine checks: 7 died.",LU3),
+L("u3","Mix-ups","Pairs people mix up",`<ul><li><b>Withdrawal</b> comes back · <b>consumption</b> doesn't</li><li><b>Groundfish</b> near the floor · <b>pelagic</b> near the surface</li><li><b>Inshore</b>: most workers · <b>offshore</b>: most fish</li><li><b>Softwood</b> from conifers · <b>hardwood</b> from deciduous trees</li><li><b>Still a forest</b> after fire or logging · <b>deforestation</b> only when the land use changes</li><li><b>FSC</b> forests · <b>MSC</b> marine</li><li><b>Plant-based</b> meat from plants · <b>cultivated</b> meat from real animal cells</li></ul>`,"",LU3),
+Q("u3","Fishing","Herring and mackerel feed and are caught near the surface. They are…",["Pelagic fish","Groundfish","Shellfish","Farmed fish"],0,"Pelagic = paddling at the top.",LU3),
+Q("u3","Fishing","Cod feed and are caught near the ocean floor. They are…",["Groundfish","Pelagic fish","Shellfish","Freshwater fish"],0,"Ground = ground floor.",LU3),
+Q("u3","Fishing","Lobster and crab are…",["Shellfish","Groundfish","Pelagic fish","Aquaculture"],0,"No backbone, hard shell.",LU3),
+Q("u3","Fishing","A family boat from a small Newfoundland town, home every night, is part of the…",["Inshore fishery","Offshore fishery","Aquaculture industry","Federal fleet"],0,"Within 16–25 km, small boats, 85% of the workers.",LU3),
+Q("u3","Fishing","Before 1977, how far out from the coast did Canada control the sea?",["12 nautical miles","200 nautical miles","370 km","It controlled none"],0,"1977 pushed it to 200 nautical miles (370 km).",LU3),
+Q("u3","Fishing","In what year did Canada put a moratorium on Newfoundland's cod?",["1992","1977","1968","2012"],0,"1968 foreign peak, 1977 limit, 1983 Canada's peak, 1992 moratorium.",LU3),
+Q("u3","Fishing","Every boat keeps fishing because \"if I don't, someone else will,\" until the fish are gone. That's the…",["Tragedy of the commons","Greenhouse effect","Sustained yield","Positive feedback loop"],0,"A shared resource with no one holding back.",LU3),
+Q("u3","Fishing","Which level of government manages coastal fisheries?",["Federal","Provincial","City","Indigenous councils only"],0,"Fisheries are federal; most other resources are provincial.",LU3),
+L("u3","Forests","Forests: a fast recap",`<ul><li><b>Clear cutting</b> takes every tree · <b>shelterwood</b> leaves some to shelter and reseed · <b>selective</b> takes single trees</li><li><b>Sustained yield</b>: cut no more than grows back. In Ontario, every tree cut on Crown land must be renewed</li><li>Biggest region: <b>boreal</b>. Smallest: <b>Carolinian</b>, the far south of Ontario</li><li>Threats: <b>insects, fire, disease</b>, all made worse by climate change</li></ul>`,"Insects, Fire, Disease: I-F-D.",LU3),
+Q("u3","Forests","Which harvesting method leaves the most trees standing?",["Selective","Clear cutting","Shelterwood","Deforestation"],0,"Single trees are picked out one at a time.",LU3),
+Q("u3","Forests","A logged area is replanted the same year. Officially it is…",["Still a forest","Deforested","Grassland","A wetland"],0,"The land use didn't change, so it's still forest.",LU3),
+Q("u3","Forests","Forest is cleared for a new mine. That's…",["Deforestation","Sustained yield","Selective harvesting","Still a forest"],0,"New land use = deforestation.",LU3),
+Q("u3","Forests","A pine 2×4 from the hardware store is…",["Softwood, because pine is a conifer","Hardwood, because it's hard","Hardwood, because pine is deciduous","Neither"],0,"Conifer = cones = softwood.",LU3),
+Q("u3","Forests","Which takes longer to grow before it can be cut?",["Hardwood for furniture (200+ years)","Trees for paper (about 40 years)","They take the same time","Neither ever grows back"],0,"So hardwood forests are slow to replace.",LU3),
+Q("u3","Forests","You'd look for which label on a wooden table from a well-managed forest?",["FSC","MSC","SDG","NFI"],0,"FSC = Forest Stewardship Council. MSC is for seafood.",LU3),
+Q("u3","Forests","Who owns most of Canada's forest?",["The public: it's Crown land, mostly provincial","Logging companies","Private families","The United States"],0,"Over 90% is public.",LU3),
+Q("u3","Forests","Which forest region would you be in near Halifax?",["Acadian","Boreal","Carolinian","Coastal"],0,"Acadian = the Maritimes.",LU3),
+Q("u3","Forests","Burned forest grows back as brush that burns easily, so more fires follow. That's a…",["Positive feedback loop","Negative feedback loop","Tragedy of the commons","Sustained yield"],0,"The change makes itself grow.",LU3),
+L("u3","Sustainability","Climate change runs through the whole unit",`<ul><li><b>Forests</b>: hotter, drier weather means more area burned, and diseases move in</li><li><b>Fishing</b>: warmer oceans push fish like Pacific salmon north</li><li><b>Water</b>: shrinking glaciers mean rivers that run low in summer</li><li><b>Oil</b>: burning it releases CO₂, a greenhouse gas. <b>Meat</b>: cattle burp methane</li></ul>`,"Greenhouse gases trap heat like a blanket.",LU3),
+Q("u3","Sustainability","CO₂ from burning oil and methane from cattle have what in common?",["Both are greenhouse gases that trap heat","Both are renewable resources","Both clean the air","Both come from forests"],0,"The greenhouse effect.",LU3),
+Q("u3","Sustainability","A town's only mill closes and families move away. Which pillars of sustainability are hit?",["Economy and society: jobs and people","Only the environment","None: it's just one mill","Only the federal government"],0,"Company towns live or die with their resource.",LU3),
+Q("u3","Sustainability","Which plan best fits sustainable development?",["Setting fish catches below what the stock can replace each year","Catching as much cod as possible while prices are high","Clear cutting a forest and paving it","Pumping an aquifer until it's dry"],0,"Sustained yield keeps the resource for future generations.",LU3),
+Q("u3","Sustainability","Sustainable development comes from which 1987 UN report?",["The Brundtland Report","The Walkerton Report","The 17 SDGs","The Story of Stuff"],0,"Meet today's needs without hurting future generations'.",LU3),
+Q("u3","Sustainability","Meat grown from real animal cells in a tank is…",["Cultivated (lab-grown) meat","Plant-based meat","Factory farming","Aquaculture"],0,"Plant-based meat is made from plants.",LU3),
+Q("u3","Sustainability","Why was the Churchill Falls deal so bad for Newfoundland?",["Labrador's power was sold at a fixed price until 2041, and Hydro-Québec resells it for far more","Newfoundland had to pay Quebec for water","The dam was never built","Ottawa took all the money"],0,"About $20 million a year for Newfoundland vs about $800 million for Hydro-Québec (1996).",LU3)
 
 ];
 CARDS.forEach((c,i)=>c.id=c.deck+"-"+i);
@@ -701,7 +746,7 @@ function start(deck){
   feed.scrollTop=0;document.getElementById("deckname").textContent=deckLabel(deck);
   hint.style.opacity=1;updateCount();closeSheet();
   if(!started){started=true;S.sessions++;S.first=S.first||new Date().toISOString();S.last=new Date().toISOString();save()}
-  if(!PM()){try{localStorage.setItem(KEY+".deck6",deck)}catch(e){}}
+  if(!PM()){try{localStorage.setItem(KEY+".deck7",deck)}catch(e){}}
   window.Sync&&Sync.log("start",deck);
 }
 feed.addEventListener("scroll",()=>{clearTimeout(feed._t);feed._t=setTimeout(updateCount,60)},{passive:true});
@@ -742,7 +787,7 @@ document.getElementById("statsbtn").onclick=()=>{
   st.hidden=false;
 };
 
-let first="forest";try{const d=localStorage.getItem(KEY+".deck6");if(d&&(DECKS[d]))first=d}catch(e){}
+let first="u3";try{const d=localStorage.getItem(KEY+".deck7");if(d&&(DECKS[d]))first=d}catch(e){}
 start(first);
 </script>
 </body>
