@@ -31,12 +31,16 @@ To preview, serve the repo root, for example with `python3 -m http.server`, and 
 - Never reorder, insert into the middle of, or delete existing items.
 - Fix the wording of an existing item in place.
 
+## Schedule
+
+- Final exams run December 14–17, 2026, one exam a day. The Geography date isn't known yet. Build exam review (Units 1–3 plus anything taught before then) to be ready by early December, weighted by the progress Sheet's misses.
+
 ## Content rules (from the repo's history and comments)
 
 - Content follows the teacher's slides, handouts, textbook pages and videos. The comment block above `DECKS` in Swipe logs which lessons are covered. Update it when you add a lesson.
 - Keep everything plain geography study material: no video-game themes, characters or obstacle courses.
 - Leave out answers to anything that is homework or gets handed in: worksheets, notebook questions, Apply It!/Viewpoints questions, research and discovery tasks. These games are study practice only.
-- Keep the student's and teachers' names out of code, comments and commit messages; the repo is public. Refer to "the teacher". Commits `3bd8b35` and `f3b9531` removed names that had slipped in.
+- Keep the student's and teachers' names out of code, comments and commit messages; the repo is public. Refer to "the teacher".
 
 ## Progress sync and parent mode (`sync.js`)
 
