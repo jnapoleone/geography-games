@@ -136,6 +136,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
    Real-world examples come from outside the course. Discovery Task 3 questions (Earthquakes Canada site research,
    early warning, building design, badlands) are homework, so they are left out. */
 const DECKS={
+  forest:{name:"Canada's forests",sub:"369 million ha, forest regions, harvesting, invasive insects, wildfires"},
+  sd:{name:"Sustainable development",sub:"The three pillars, the SDGs, oil and the greenhouse effect, meat words"},
   res:{name:"Canada's resources",sub:"Renewable vs non-renewable, where resources are, who decides"},
   water:{name:"Water as a resource",sub:"97-3-0.3, groundwater, Walkerton, withdrawal vs consumption, aridity"},
   ff:{name:"Forestry & fishing",sub:"Harvesting, sustained yield, the continental shelf, the cod collapse"},
@@ -156,7 +158,7 @@ const DECKS={
 };
 const L=(deck,topic,h,b,ex,test)=>({t:"learn",deck,topic,h,b,ex,test});
 const Q=(deck,topic,q,opts,a,why,test)=>({t:"check",deck,topic,q,opts,a,why,test});
-const T=true,LG="Oct 20 lesson",LP="Oct 21 lesson",LS="Oct 22 lesson",LCR="Oct 26 lesson",LPM="Oct 30 lesson",LT="Nov 3 review",LW="Rematch",LSS="Nov 5 lesson",LR="Nov 9 lesson",LWA="Nov 11 lesson",LAQ="Nov 12 lesson",LFF="Nov 13 lesson";
+const T=true,LG="Oct 20 lesson",LP="Oct 21 lesson",LS="Oct 22 lesson",LCR="Oct 26 lesson",LPM="Oct 30 lesson",LT="Nov 3 review",LW="Rematch",LSS="Nov 5 lesson",LR="Nov 9 lesson",LWA="Nov 11 lesson",LAQ="Nov 12 lesson",LFF="Nov 13 lesson",LFO="Nov 24 lesson",LSD="Nov 26 lesson",LME="Nov 27 lesson";
 
 const CARDS=[
 /* ===== EARTHQUAKES ===== */
@@ -538,7 +540,67 @@ Q("weak","Water vs ice","Flat, fine, rich farm soil near the Great Lakes was mos
 L("weak","Break move drop","Break, move, drop",`<ul><li><b>Weathering</b>: rock <em class="k">breaks</em> where it sits (frost wedging)</li><li><b>Erosion</b>: pieces get <em class="k">moved</em> away</li><li><b>Deposition</b>: pieces get <em class="k">dropped</em> when the water, ice or wind slows down</li></ul>`,0,LW),
 Q("weak","Break move drop","Wind slows behind a hill and drops its sand. That's…",["Deposition","Erosion","Weathering","Leaching"],0,"Slowing down = dropping.",LW),
 Q("weak","LOWERN","The dry side of a mountain, away from the wind, is the…",["Leeward side (rain shadow)","Windward side","Jet stream","Continental divide"],0,"Relief: rain falls on the windward side.",LW),
-Q("weak","Volcano types","A tall, steep volcano built from layers of ash and lava is a…",["Stratovolcano","Shield volcano","Caldera","Cinder cone"],0,"Strata = layers.",LW)
+Q("weak","Volcano types","A tall, steep volcano built from layers of ash and lava is a…",["Stratovolcano","Shield volcano","Caldera","Cinder cone"],0,"Strata = layers.",LW),
+
+/* ===== CANADA'S FORESTS (Nov 24) =====
+   Facts from the Forestry slides, checked against NRCan State of Canada's Forests 2025 and CFIA.
+   Slide fix: emerald ash borer reached Vancouver, BC in 2024 (six provinces, not five).
+   Left out (notebook/research homework): why so much boreal, who owns the other 10%, US trade issues,
+   export research, advantages/disadvantages essay, fire lookout, one forest disease, Check It Out. */
+L("forest","Quick facts","Canada's forests by the numbers",`<ul><li><b>369 million hectares</b> of forest</li><li>About <b>9%</b> of the world's forest</li><li><b>24%</b> of the world's <em class="k">boreal</em> forest</li><li>More than <b>90%</b> publicly owned (Crown land)</li><li>Less than <b>0.5%</b> deforested in the last 35 years</li></ul>`,"369 → 9 · 24 · 90.",LFO),
+Q("forest","Quick facts","About what share of the world's forest is in Canada?",["9%","24%","50%","1%"],0,"9% of all forest; 24% is the boreal number.",LFO),
+Q("forest","Quick facts","About what share of the world's boreal forest is in Canada?",["About a quarter (24%)","About 9%","Almost all of it","About 2%"],0,"Don't mix up 9 (all forest) and 24 (boreal).",LFO),
+Q("forest","Quick facts","Who owns most of Canada's forest?",["The public: over 90% is Crown land","Logging companies","Private families","The United States"],0,"Over 90% publicly owned, mostly by the provinces.",LFO),
+L("forest","Regions","Eight forest regions",`<ul><li><b>Boreal</b>: the giant band across the north</li><li><b>Great Lakes–St. Lawrence</b>: southern Ontario and Quebec</li><li><b>Acadian</b>: the Maritimes</li><li><b>Carolinian</b>: the far south of Ontario, the smallest</li><li><b>Coastal</b>, <b>Columbia</b>, <b>Montane</b>, <b>Subalpine</b>: BC and the Rockies</li></ul><p>North of the boreal is tundra; the Prairies are grassland.</p>`,"Unit 2 link: these sit on the same map as the vegetation regions.",LFO),
+Q("forest","Regions","Which forest region is the biggest?",["Boreal","Carolinian","Acadian","Coastal"],0,"It stretches right across the country.",LFO),
+Q("forest","Regions","The Carolinian forest is found in…",["The far south of Ontario","Northern Quebec","The BC coast","Nunavut"],0,"Canada's most southern, and smallest, forest region.",LFO),
+Q("forest","Regions","The Acadian forest covers…",["The Maritimes","The Prairies","The Yukon","Southern BC"],0,"Acadia = the old name for the Maritimes area.",LFO),
+L("forest","Still a forest","When is a forest still a forest?",`<p>After a <b>wildfire</b> or <b>harvesting</b>, the land is <em class="k">still counted as forest</em>, because trees grow back.</p><p>It stops being forest only when the <b>land use changes</b>: a farm, a mine, a subdivision. That's <b>deforestation</b>.</p>`,"No trees for now ≠ deforested. New use = deforested.",LFO),
+Q("forest","Still a forest","A forest burns, and new seedlings sprout the next spring. Officially it's…",["Still a forest","Deforested","Tundra","Grassland"],0,"No land-use change.",LFO),
+Q("forest","Still a forest","A forest is cleared to build a subdivision. That's…",["Deforestation","Selective harvesting","Regeneration","Still a forest"],0,"The land use changed for good.",LFO),
+L("forest","Economy","Forests and money",`<p>Forestry adds about <b>$28–30 billion</b> a year to Canada's GDP, but that's only about <b>1%</b> of the economy.</p><p>Our biggest buyer by far is the <b>United States</b> ($28.5 billion on the slide's map). China is a distant second.</p>`,"Big money, small slice.",LFO),
+Q("forest","Economy","Forestry is roughly what share of Canada's GDP?",["About 1%","About 25%","About 50%","About 10%"],0,"$28–30 billion sounds huge, but the economy is much bigger.",LFO),
+Q("forest","Economy","Canada's biggest buyer of forest products is…",["The United States","China","Europe","Japan"],0,"By a long way.",LFO),
+L("forest","Harvesting","Selective vs. clear cutting",`<p><b>Selective</b>: single trees picked out. Used to thin a crowded young forest, to cut trees that grow in shade, and to keep cover along <em class="k">streams</em> and on dry, sunny south-facing slopes.</p><p><b>Clear cutting</b>: every tree in an area. Used in forests never logged before. Fewest roads, all the work in one place, so it's <em class="k">cheapest</em>, and the whole site can be replanted at once.</p>`,"Nov 13 link: easier and cheaper usually means more damage.",LFO),
+Q("forest","Harvesting","A company wants to keep tree cover along a stream. Which method?",["Selective harvesting","Clear cutting","Deforestation","Burning"],0,"Pick single trees, leave the rest.",LFO),
+Q("forest","Harvesting","Why do companies like clear cutting?",["Fewest roads and all the work in one place, so it costs least","It protects streams best","It only takes the oldest trees","It's required by law"],0,"Cheap and concentrated.",LFO),
+L("forest","Protecting","Who keeps watch?",`<ul><li><b>National Forest Inventory (NFI)</b>, since 2000: measures and tracks changes in Canada's forests</li><li><b>Forest management plan</b>: any harvest on public land must follow one, approved by the province or territory</li><li>Ontario's <b>Crown Forest Sustainability Act</b>: every tree cut on Crown land must be <em class="k">renewed</em> by seeding, natural regrowth or replanting</li></ul>`,"Nov 13 link: this is sustained yield in law.",LFO),
+Q("forest","Protecting","In Ontario, after logging Crown land, the forest must be…",["Renewed by seeding, regrowth or replanting","Left as grassland","Sold to a farmer","Paved"],0,"Crown Forest Sustainability Act.",LFO),
+Q("forest","Protecting","What does the National Forest Inventory do?",["Measures and tracks changes in Canada's forests","Sells lumber overseas","Fights wildfires","Plants every tree in Canada"],0,"Set up in 2000.",LFO),
+L("forest","Threats","Three threats",`<ol><li><b>Insects</b>, especially invasive ones</li><li><b>Wildfires</b></li><li><b>Disease</b></li></ol><p>Some die-off is natural. <em class="k">Climate change</em> makes all three worse. And it's not just trees: farms, wildlife and towns are hit too.</p>`,"I-F-D: Insects, Fire, Disease.",LFO),
+L("forest","Invasive insects","Three invaders",`<ul><li><b>Emerald ash borer</b> (East Asia): kills <em class="k">ash</em> trees. MB, ON, QC, NB, NS, and Vancouver since 2024</li><li><b>Spongy moth</b> (Eurasia): eats leaves. PEI, ON, QC, NB, NS, some in BC</li><li><b>Asian longhorned beetle</b> (East Asia): found in Toronto and Mississauga, declared <em class="k">eradicated in 2020</em></li></ul><p>Why so harmful: <b>no natural predators</b>, they outcompete local insects, and our trees never <b>co-evolved</b> defences against them.</p>`,"The slide lists five provinces for the ash borer; it reached BC in 2024.",LFO),
+Q("forest","Invasive insects","Why are invasive insects so damaging?",["No natural predators, and local trees have no defences against them","They only eat dead wood","They are bigger than local insects","They only live in cities"],0,"No co-evolution = no defence.",LFO),
+Q("forest","Invasive insects","Which invasive insect was declared eradicated in Canada in 2020?",["Asian longhorned beetle","Emerald ash borer","Spongy moth","Mountain pine beetle"],0,"Toronto and Mississauga, after five years with none found.",LFO),
+Q("forest","Invasive insects","The emerald ash borer kills which trees?",["Ash","Pine","Spruce","Maple only"],0,"It's in the name.",LFO),
+L("forest","Wildfires","Fewer fires, more burned",`<p>Since 1990 the <b>number</b> of fires has generally gone <em class="k">down</em>, but the <b>area burned</b> has gone <em class="k">up</em>. Hotter, drier weather makes fires burn hotter and longer, and harder to fight.</p><ul><li><b>2023</b>: the record, about 15 million ha</li><li><b>2025</b>: second-worst, about 8.9 million ha</li></ul><p>Risks: lost forest, lost habitat and watersheds, and <b>smoke</b> that harms people hundreds of km away.</p>`,0,LFO),
+Q("forest","Wildfires","Fewer fires but more area burned. Why?",["Hotter, drier weather makes fires burn longer and harder to fight","There are more trees","Firefighters stopped working","The fires are smaller"],0,"Climate change, not more fires.",LFO),
+Q("forest","Wildfires","Burned forest grows back as grass and brush, which burn more easily, so more fires follow. That's a…",["Positive feedback loop","Negative feedback loop","Sustained yield","Rain shadow"],0,"Positive = the change makes itself grow (Rematch link: like melting permafrost).",LFO),
+Q("forest","Wildfires","Which was Canada's worst wildfire season on record?",["2023","2025","1995","2010"],0,"About 15 million ha. 2025 was second.",LFO),
+L("forest","Disease","How tree disease spreads",`<ul><li><b>Climate change</b>: places become warm enough for diseases that couldn't survive there before</li><li><b>Invasive insects</b>: their damage opens trees to rot and disease</li><li><b>Imports</b>: wood and plants from elsewhere can carry a disease in</li></ul>`,0,LFO),
+Q("forest","Disease","How can imported wood spread tree disease?",["It can carry a disease that wasn't here before","Wood can't carry disease","It makes the weather colder","It uses up the soil"],0,"Hitchhiking pathogens.",LFO),
+
+/* ===== SUSTAINABLE DEVELOPMENT: OIL & MEAT (Nov 26–27) =====
+   Concepts and vocabulary only. Both worksheets are homework: pre-viewing guesses, post-viewing and
+   discussion questions (scientists' history, conflicts, inequality, meat industry trends, which SDGs)
+   are left out. */
+L("sd","Big idea","Sustainable development",`<p>From the UN's <b>Brundtland Report</b> (1987): development that meets <em class="k">today's needs</em> without taking away <em class="k">future generations'</em> chance to meet theirs.</p><p>Three pillars have to balance: <b>environment</b>, <b>society</b> (people) and <b>economy</b> (money and jobs).</p>`,"Planet · People · Paycheque.",LSD),
+Q("sd","Big idea","Sustainable development means…",["Meeting today's needs without hurting future generations' ability to meet theirs","Never using any resources","Growing the economy as fast as possible","Only using renewable energy"],0,"Now AND later.",LSD),
+Q("sd","Big idea","The three pillars of sustainability are…",["Environment, society, economy","Land, water, air","Oil, gas, coal","Federal, provincial, city"],0,"Planet, people, paycheque.",LSD),
+L("sd","SDGs","The 17 Sustainable Development Goals",`<p>In <b>2015</b> the UN set <b>17 goals</b> to reach by <b>2030</b>. Some that fit this unit:</p><ul><li>#6 Clean water</li><li>#7 Clean energy</li><li>#12 Responsible consumption (Story of Stuff)</li><li>#13 Climate action</li><li>#14 Life below water (fishing)</li><li>#15 Life on land (forests)</li></ul>`,"17 goals, 2015 → 2030.",LSD),
+Q("sd","SDGs","How many UN Sustainable Development Goals are there?",["17","10","50","3"],0,"Set in 2015.",LSD),
+Q("sd","SDGs","The SDGs are meant to be reached by…",["2030","2050","2100","2020"],0,"15 years after 2015.",LSD),
+L("sd","Oil","Why oil is a sustainability problem",`<ul><li><b>Non-renewable</b>: once burned, it's gone (Nov 9)</li><li>Burning it releases <b>carbon dioxide (CO₂)</b>, a <em class="k">greenhouse gas</em></li><li>The <b>greenhouse effect</b>: these gases trap heat near Earth, like a blanket. More gas, more warming</li></ul><p>Pump (Oct 30) showed the other side: one product controlling a whole market.</p>`,0,LSD),
+Q("sd","Oil","Burning oil and gas mainly releases which greenhouse gas?",["Carbon dioxide","Oxygen","Nitrogen","Helium"],0,"CO₂ traps heat.",LSD),
+Q("sd","Oil","The greenhouse effect is…",["Gases in the air trapping heat near Earth","The ozone hole","Plants growing in greenhouses","Acid rain"],0,"Like a blanket.",LSD),
+Q("sd","Oil","Oil is…",["Non-renewable","Renewable","Renewable if recycled","A flow resource"],0,"Millions of years to form.",LSD),
+L("sd","Meat words","Meat: words to know",`<ul><li><b>Water footprint</b>: all the water used to make something, including the water to grow the animals' <em class="k">feed</em></li><li><b>Methane</b>: a strong greenhouse gas; cattle burp it out as they digest</li><li><b>Agribusiness</b> / <b>factory farming</b>: huge companies raising animals on an industrial scale</li><li><b>Antibiotic resistance</b>: overusing antibiotics lets bacteria evolve so the drugs stop working</li><li><b>Plant-based meat</b>: made from plants. <b>Cultivated (lab-grown) meat</b>: real animal cells grown in a tank</li></ul>`,"Water footprint counts the hidden water, like Story of Stuff counts hidden costs.",LME),
+Q("sd","Meat words","A product's water footprint includes…",["All the water used to make it, including growing the feed","Only the water you can see in it","Only the water used to wash it","Rain that falls on the farm"],0,"Hidden water counts.",LME),
+Q("sd","Meat words","Which greenhouse gas do cattle burp out?",["Methane","Oxygen","Helium","Ozone"],0,"Methane traps a lot of heat.",LME),
+Q("sd","Meat words","Antibiotic resistance happens when…",["Overused antibiotics let bacteria evolve so the drugs stop working","Animals refuse to take medicine","People stop eating meat","Antibiotics get stronger over time"],0,"The survivors multiply.",LME),
+Q("sd","Meat words","Real animal cells grown in a tank, not on a farm, are…",["Cultivated (lab-grown) meat","Plant-based meat","Aquaculture","Free-range meat"],0,"Plant-based is made from plants.",LME),
+Q("sd","Links","Which is the best example of sustainable development?",["Logging only as much as grows back each year","Fishing cod until it runs out","Clear cutting with no replanting","Pumping an aquifer dry"],0,"Sustained yield (Nov 13) = sustainable development in action.",LSD),
+Q("sd","Links","The cod collapse broke which pillar first?",["Environment, and then the economy and towns","Only the economy","None of them","Only society"],0,"All three pillars are linked: the fish went, then the jobs, then the towns.",LSD)
+
 ];
 CARDS.forEach((c,i)=>c.id=c.deck+"-"+i);
 
@@ -639,7 +701,7 @@ function start(deck){
   feed.scrollTop=0;document.getElementById("deckname").textContent=deckLabel(deck);
   hint.style.opacity=1;updateCount();closeSheet();
   if(!started){started=true;S.sessions++;S.first=S.first||new Date().toISOString();S.last=new Date().toISOString();save()}
-  if(!PM()){try{localStorage.setItem(KEY+".deck5",deck)}catch(e){}}
+  if(!PM()){try{localStorage.setItem(KEY+".deck6",deck)}catch(e){}}
   window.Sync&&Sync.log("start",deck);
 }
 feed.addEventListener("scroll",()=>{clearTimeout(feed._t);feed._t=setTimeout(updateCount,60)},{passive:true});
@@ -680,7 +742,7 @@ document.getElementById("statsbtn").onclick=()=>{
   st.hidden=false;
 };
 
-let first="weak";try{const d=localStorage.getItem(KEY+".deck5");if(d&&(DECKS[d]))first=d}catch(e){}
+let first="forest";try{const d=localStorage.getItem(KEY+".deck6");if(d&&(DECKS[d]))first=d}catch(e){}
 start(first);
 </script>
 </body>
