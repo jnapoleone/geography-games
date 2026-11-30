@@ -862,6 +862,20 @@ function openSheet(){
   document.querySelectorAll(".deck").forEach(b=>b.onclick=()=>start(b.dataset.k));
   document.getElementById("stats").hidden=true;
   sheet.classList.add("on");
+  /* On a parent's device (parent key saved), the badges show progress from all devices, not this one. */
+  const title=document.getElementById("sheettitle");
+  if(!(window.Sync&&Sync.parentKey&&Sync.parentKey())){title.textContent="Pick a deck";return}
+  title.textContent="Pick a deck · loading all devices…";
+  Sync.progress().then(j=>{
+    const it=j.items||{},dk=j.decks||{};
+    document.querySelectorAll("#decks .deck[data-k]").forEach(b=>{
+      const k=b.dataset.k;if(k==="missed")return;
+      const d=dk["swipe:"+k]||{},tot=counts(k),a=Math.min(Object.keys(it).filter(id=>id.startsWith("swipe:"+k+"-")).length,tot),sc=b.querySelector(".sc");
+      sc.textContent=d.runs?`Best ${d.best}% · ${a}/${tot}`:a?`${a}/${tot} done`:"Not started";
+      sc.style.color=a<tot?"#ff8a65":"";
+    });
+    title.textContent="Pick a deck · his progress, all devices";
+  }).catch(e=>{title.textContent=e&&e.message==="badkey"?"Pick a deck · parent key not accepted (open Progress for parents)":"Pick a deck · this device only (couldn't reach the progress sheet)"});
 }
 function closeSheet(){sheet.classList.remove("on")}
 document.getElementById("deckbtn").onclick=openSheet;
@@ -871,17 +885,17 @@ document.getElementById("statsbtn").onclick=()=>{
   if(!st.hidden){st.hidden=true;return}
   const fmt=d=>d?new Date(d).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"never";
   const topics=Object.entries(S.topics).map(([k,v])=>[k,v,v.r/(v.r+v.w)]).sort((a,b)=>a[2]-b[2]);
-  st.innerHTML=`${window.Parent?`<div class="pm"><div><b>Parent mode</b><span>Go through the questions without them counting toward the progress sheet or this device's scores. Turns off by itself after ${Parent.minutes} minutes of no taps.</span></div><button class="btn${PM()?"":" main"}" id="pmbtn">${PM()?"Turn off parent mode":"Turn on parent mode"}</button></div>`:""}
-    <div id="allprog"></div>
-    <p class="small" style="margin:18px 4px 6px"><b>This device only</b></p>
+  st.innerHTML=`<div id="allprog"></div>${window.Parent?`<div class="pm"><div><b>Parent mode</b><span>Go through the questions without them counting toward the progress sheet or this device's scores. Turns off by itself after ${Parent.minutes} minutes of no taps.</span></div><button class="btn${PM()?"":" main"}" id="pmbtn">${PM()?"Turn off parent mode":"Turn on parent mode"}</button></div>`:""}
+    <details style="margin-top:18px"><summary class="small" style="margin:0 4px 6px;cursor:pointer">This device only (tap to show)</summary>
     <div class="statrow"><span>Sessions</span><span>${S.sessions}</span></div>
     <div class="statrow"><span>Last active</span><span>${fmt(S.last)}</span></div>
     ${Object.entries(DECKS).map(([k,v])=>{const d=S.decks[k];return `<div class="statrow"><span>${esc(v.name)}</span><span>${d&&d.runs?`${d.runs} finished · best ${d.best}%`:"not finished yet"}</span></div>`}).join("")}
     ${topics.length?`<p class="small" style="margin:14px 4px 4px">By topic, weakest first (all answers, including second tries):</p>`+topics.map(([k,v,p])=>`<div class="statrow"><span>${esc(k)}</span><span>${Math.round(p*100)}% of ${v.r+v.w}</span></div>`).join(""):'<p class="small" style="margin:14px 4px">No answers yet.</p>'}
-    <p class="small" style="margin:12px 4px 0">${PM()?"Parent mode is on: nothing you answer is saved or sent.":window.Sync&&Sync.on?"Saved on this device and sent to the progress sheet.":"Saved on this device only."}</p>`;
+    <p class="small" style="margin:12px 4px 0">${PM()?"Parent mode is on: nothing you answer is saved or sent.":window.Sync&&Sync.on?"Saved on this device and sent to the progress sheet.":"Saved on this device only."}</p></details>`;
   const pb=document.getElementById("pmbtn");if(pb)pb.onclick=()=>Parent.set(!PM());
   st.hidden=false;
   renderAll(document.getElementById("allprog"));
+  st.scrollIntoView({block:"start"});
 };
 
 /* ---------- All devices (parent key) ----------
