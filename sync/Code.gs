@@ -3,8 +3,10 @@
  *
  * Geography Games progress receiver. Paste this into the Sheet's Apps Script editor.
  *
- * It can only ADD result rows to this Sheet. There is no doGet and nothing here returns
- * Sheet contents, so the public site can't read anything back.
+ * doPost can only ADD result rows to this Sheet.
+ * doGet returns a progress SUMMARY (per deck and per question, no device ids), and only to a request
+ * that carries the parent key. The key lives in Project Settings > Script properties as PARENT_KEY,
+ * never in the public site's code. With no PARENT_KEY set, doGet returns nothing.
  * Every field must match a strict pattern, so nobody can inject a formula or free text.
  */
 const COLUMNS = ['received_at', 'at', 'device', 'app', 'kind', 'item', 'result', 'value', 'event_id'];
@@ -104,5 +106,51 @@ function doPost(request) {
     return reply({ ok: false });
   } finally {
     if (locked) lock.releaseLock();
+  }
+}
+
+/* ---------- Parent progress (read-only summary) ---------- */
+const MIN_KEY = 12;
+const TZ = 'America/Toronto';
+
+function doGet(request) {
+  try {
+    const want = PropertiesService.getScriptProperties().getProperty('PARENT_KEY') || '';
+    const given = String((request && request.parameter && request.parameter.key) || '');
+    if (want.length < MIN_KEY || given !== want) return reply({ ok: false, error: 'key' });
+    if (!underRateLimit()) return reply({ ok: false, error: 'busy' });
+
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    const last = sheet.getLastRow();
+    const out = { ok: true, decks: {}, items: {}, days: {}, lastActive: '' };
+    if (last < 2) return reply(out);
+
+    const cutoff = Utilities.formatDate(new Date(Date.now() - 13 * 86400000), TZ, 'yyyy-MM-dd');
+    sheet.getRange(2, 1, last - 1, COLUMNS.length).getValues().forEach(function (r) {
+      const at = String(r[1]), app = String(r[3]), kind = String(r[4]), item = String(r[5]);
+      const result = String(r[6]), value = String(r[7]);
+      if (!WHEN.test(at) || !WORD.test(app) || !WORD.test(kind)) return;
+      if (kind === 'start' || kind === 'finish') {
+        if (!WORD.test(item)) return;
+        const d = out.decks[app + ':' + item] || (out.decks[app + ':' + item] = { opened: 0, runs: 0, best: 0, lastScore: '', lastAt: '' });
+        if (kind === 'start') d.opened++;
+        const m = kind === 'finish' && /^(\d+)of(\d+)$/.exec(value);
+        if (m && Number(m[2]) > 0) {
+          d.runs++;
+          d.best = Math.max(d.best, Math.round(100 * Number(m[1]) / Number(m[2])));
+          if (at > d.lastAt) { d.lastAt = at; d.lastScore = value; }
+        }
+      } else if (kind === 'answer' && WORD.test(item)) {
+        const it = out.items[app + ':' + item] || (out.items[app + ':' + item] = { r: 0, w: 0, last: '' });
+        if (value === 'first') { if (result === 'right') it.r++; else if (result === 'wrong') it.w++; }
+        if (at > it.last) it.last = at;
+        if (at > out.lastActive) out.lastActive = at;
+        const day = Utilities.formatDate(new Date(at), TZ, 'yyyy-MM-dd');
+        if (day >= cutoff) out.days[day] = (out.days[day] || 0) + 1;
+      }
+    });
+    return reply(out);
+  } catch (err) {
+    return reply({ ok: false });
   }
 }

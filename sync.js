@@ -2,7 +2,8 @@
 
    Sends ONLY: a random device id, card/question/section ids, right/wrong, scores, timestamps. No name, no answers typed, nothing else.
    Never changes or removes the games' own saved progress. If anything here fails, the games carry on as normal.
-   ENDPOINT is an add-only Google Apps Script URL (sync/Code.gs). It cannot be used to read the Sheet.
+   ENDPOINT is the Google Apps Script URL (sync/Code.gs). Posting can only add rows. Reading gives back a progress
+   summary, and only with the parent key, which a parent types in once on their own device. It isn't in this code.
    Results wait on the device and are sent later if there's no connection. */
 (function(){
 "use strict";
@@ -15,6 +16,22 @@ var API={on:false,note:NOTE,log:function(){},flush:function(){}};
 window.Sync=API;
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function put(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+
+/* ---------- Parent progress from all devices ----------
+   The parent key is typed in once on a parent's device and kept only in that browser (geoParent.key).
+   It is never logged or sent to the Sheet as a result; it only goes to the read-only summary. */
+var K_KEY="geoParent.key";
+API.parentKey=function(v){
+  if(v===undefined)return get(K_KEY)||"";
+  if(v){put(K_KEY,v)}else{try{localStorage.removeItem(K_KEY)}catch(e){}}
+};
+API.progress=function(){
+  var key=API.parentKey();
+  if(!ENDPOINT||!key||!window.fetch)return Promise.reject(new Error(key?"off":"nokey"));
+  return fetch(ENDPOINT+"?key="+encodeURIComponent(key),{method:"GET",credentials:"omit",cache:"no-store",redirect:"follow"})
+    .then(function(r){return r.json()})
+    .then(function(j){if(!j||j.ok!==true)throw new Error(j&&j.error==="key"?"badkey":"failed");return j});
+};
 
 /* ---------- Parent mode ----------
    For a parent going through the questions. While it's on, this browser sends nothing to the Sheet and the
@@ -79,6 +96,7 @@ function make(id,at,app,kind,item,result,value){
 function log(kind,item,result,value){
   try{
     if(window.Parent.on())return; /* parent mode: nothing is recorded */
+    if(get(K_KEY))return; /* a parent's device (parent key saved): nothing is recorded */
     var now=new Date(),q=readQ();
     q.push(make(dev+"-"+now.getTime().toString(36)+"-"+(seq++),now.toISOString(),APP,kind,item,result,value));
     writeQ(q);

@@ -122,7 +122,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
   <p class="small" id="syncnote" hidden style="margin:10px 4px 0"></p>
 </div></div>
 
-<script src="../sync.js?v=3"></script>
+<script src="../sync.js?v=4"></script>
 <script>
 /* ---------- Content ----------
    Follows the teacher's CGC1D slides (Oct 16: Earthquakes, Volcanoes & the Rock Cycle; Oct 20: Glaciers;
@@ -872,6 +872,8 @@ document.getElementById("statsbtn").onclick=()=>{
   const fmt=d=>d?new Date(d).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"never";
   const topics=Object.entries(S.topics).map(([k,v])=>[k,v,v.r/(v.r+v.w)]).sort((a,b)=>a[2]-b[2]);
   st.innerHTML=`${window.Parent?`<div class="pm"><div><b>Parent mode</b><span>Go through the questions without them counting toward the progress sheet or this device's scores. Turns off by itself after ${Parent.minutes} minutes of no taps.</span></div><button class="btn${PM()?"":" main"}" id="pmbtn">${PM()?"Turn off parent mode":"Turn on parent mode"}</button></div>`:""}
+    <div id="allprog"></div>
+    <p class="small" style="margin:18px 4px 6px"><b>This device only</b></p>
     <div class="statrow"><span>Sessions</span><span>${S.sessions}</span></div>
     <div class="statrow"><span>Last active</span><span>${fmt(S.last)}</span></div>
     ${Object.entries(DECKS).map(([k,v])=>{const d=S.decks[k];return `<div class="statrow"><span>${esc(v.name)}</span><span>${d&&d.runs?`${d.runs} finished · best ${d.best}%`:"not finished yet"}</span></div>`}).join("")}
@@ -879,7 +881,52 @@ document.getElementById("statsbtn").onclick=()=>{
     <p class="small" style="margin:12px 4px 0">${PM()?"Parent mode is on: nothing you answer is saved or sent.":window.Sync&&Sync.on?"Saved on this device and sent to the progress sheet.":"Saved on this device only."}</p>`;
   const pb=document.getElementById("pmbtn");if(pb)pb.onclick=()=>Parent.set(!PM());
   st.hidden=false;
+  renderAll(document.getElementById("allprog"));
 };
+
+/* ---------- All devices (parent key) ----------
+   Reads the summary from the progress Sheet via Sync.progress(). Needs the parent key, typed once and kept
+   on this device only. Shows each deck's status across every device, recent days, and the most-missed checks. */
+const BC_NAMES={mix:"Exam practice",u3:"Unit 3",u2:"Unit 2",u1:"Unit 1"};
+function renderAll(box){
+  if(!box||!window.Sync||!Sync.progress)return;
+  const keyForm=msg=>{
+    box.innerHTML=`<div class="pm"><div><b>All devices</b><span>${msg||"See progress from every device, not just this one. Enter the parent key once; it's saved on this device only."}</span>
+      <input id="pkey" type="password" autocomplete="off" placeholder="Parent key" style="margin-top:10px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #3a3e48;background:#0e0f12;color:inherit;font:inherit"></div>
+      <button class="btn main" id="pkeysave">Show all devices</button></div>`;
+    document.getElementById("pkeysave").onclick=()=>{const v=document.getElementById("pkey").value.trim();if(v){Sync.parentKey(v);renderAll(box)}};
+  };
+  if(!Sync.parentKey()){keyForm();return}
+  box.innerHTML='<p class="small" style="margin:14px 4px">Loading progress from all devices…</p>';
+  Sync.progress().then(j=>{
+    const when=d=>d?new Date(d).toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"never";
+    const items=j.items||{},decks=j.decks||{};
+    const answered=k=>Object.keys(items).filter(id=>id.startsWith("swipe:"+k+"-")).length;
+    const row=(name,txt,warn)=>`<div class="statrow"><span>${esc(name)}</span><span${warn?' style="color:#ff8a65"':""}>${txt}</span></div>`;
+    const sw=Object.entries(DECKS).map(([k,v])=>{
+      const d=decks["swipe:"+k]||{},total=CARDS.filter(c=>c.deck===k&&c.t==="check").length,a=Math.min(answered(k),total);
+      if(d.runs)return row(v.name,`best ${d.best}% · ${a}/${total} answered · ${esc(when(d.lastAt))}`,a<total);
+      if(a)return row(v.name,`${a}/${total} answered, not finished`,true);
+      return row(v.name,"nothing answered yet",true);
+    }).join("");
+    const bc=Object.entries(BC_NAMES).map(([k,n])=>{const d=decks["basecamp:"+k]||{};
+      return d.runs?row(n,`${d.runs} quiz${d.runs>1?"zes":""} · best ${d.best}% · ${esc(when(d.lastAt))}`):row(n,"no quiz finished yet",true)}).join("");
+    const days=[];for(let i=0;i<7;i++){const t=new Date(Date.now()-i*86400000);const k=t.toLocaleDateString("en-CA",{timeZone:"America/Toronto"});
+      days.push(row(t.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",timeZone:"America/Toronto"}),`${(j.days||{})[k]||0} answers`,!(j.days||{})[k]))}
+    const miss=Object.entries(items).filter(([id,v])=>id.startsWith("swipe:")&&v.w>0).sort((a,b)=>b[1].w-a[1].w||a[1].r-b[1].r).slice(0,10)
+      .map(([id,v])=>{const c=CARDS.find(c=>c.id===id.slice(6));return c?row(c.q,`missed ${v.w}× · right ${v.r}×`):""}).join("");
+    box.innerHTML=`<p class="small" style="margin:14px 4px 6px"><b>All devices</b> · last answer ${esc(when(j.lastActive))}</p>
+      <p class="small" style="margin:10px 4px 4px">Last 7 days</p>${days.join("")}
+      <p class="small" style="margin:14px 4px 4px">Geo Swipe decks</p>${sw}
+      <p class="small" style="margin:14px 4px 4px">Base Camp quizzes</p>${bc}
+      ${miss?`<p class="small" style="margin:14px 4px 4px">Missed most (first tries)</p>${miss}`:""}
+      <p class="small" style="margin:10px 4px 0">This device has the parent key, so nothing answered here is sent to the progress sheet. <button class="linkish" id="pkeyforget">Forget the key on this device</button></p>`;
+    document.getElementById("pkeyforget").onclick=()=>{Sync.parentKey("");renderAll(box)};
+  }).catch(e=>{
+    if(e&&e.message==="badkey"){Sync.parentKey("");keyForm("That parent key didn't work. Check it and try again.");return}
+    box.innerHTML='<p class="small" style="margin:14px 4px">Couldn\'t reach the progress sheet. Check the connection and open this again.</p>';
+  });
+}
 
 let first="ex1";try{const d=localStorage.getItem(KEY+".deck8");if(d&&(DECKS[d]))first=d}catch(e){}
 start(first);
