@@ -18,9 +18,12 @@ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function put(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 
 /* ---------- Parent progress from all devices ----------
-   The parent key is typed in once on a parent's device and kept only in that browser (geoParent.key).
+   The parent key is typed in once on a parent's device and kept only in that browser under "parent.key".
+   That name is SHARED with the English and Science apps (same site origin), so one entry unlocks all subjects.
+   A device with the key saved is a parent's device: sync is fully off there (no backfill, no sending).
    It is never logged or sent to the Sheet as a result; it only goes to the read-only summary. */
-var K_KEY="geoParent.key";
+var K_KEY="parent.key",K_OLDKEY="geoParent.key";
+(function(){var o=get(K_OLDKEY);if(o){if(!get(K_KEY))put(K_KEY,o);try{localStorage.removeItem(K_OLDKEY)}catch(e){}}})();
 API.parentKey=function(v){
   if(v===undefined)return get(K_KEY)||"";
   if(v){put(K_KEY,v)}else{try{localStorage.removeItem(K_KEY)}catch(e){}}
@@ -73,6 +76,7 @@ if(wasOn){
 }
 
 if(!ENDPOINT)return;
+if(get(K_KEY))return; /* a parent's device: never back-fill or send anything */
 
 var mem=[],memOnly=false,busy=false,nextTry=0,timer=null,seq=0;
 function parse(k){try{return JSON.parse(get(k))}catch(e){return null}}

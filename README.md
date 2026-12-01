@@ -26,6 +26,7 @@ Study games for Grade 9 Geography (CGC1D).
 - The first time it runs on a device, it copies the progress already saved there. Results wait on the device while it's offline.
 - `sync/Code.gs` is the Apps Script for the Sheet. Posting can only add rows. Reading gives back a progress summary, and only with the parent key (Script properties > `PARENT_KEY`).
 - Progress (for parents) in Geo Swipe shows **All devices** once the parent key is entered on that device. A device with the key saved never sends answers.
+- `parents/` is one page for all subjects (Geography, English, Science) from all of his devices. It uses the same parent key.
 - Sync is off while `ENDPOINT` in `sync.js` is empty.
 - Item ids: Swipe = `deck-index`, Base Camp = `deck-index` in `DATA.questions`. Always append new cards and questions at the end so the ids stay stable.
 

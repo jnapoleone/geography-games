@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Study progress</title>
+<style>
+/* Combined parent page for Geography, English and Science.
+   Needs the parent key (localStorage "parent.key", shared by all three apps on this origin).
+   Each subject's progress Sheet answers ENDPOINT?key=... with a summary (see sync/Code.gs doGet).
+   Each subject's app pages set window.StudyManifest; this page loads them hidden to learn deck names,
+   check counts and question text. A device with the parent key saved never sends answers. */
+:root{--bg:#f4f6f8;--card:#fff;--fg:#14181f;--muted:#5b6573;--line:#e2e6ec;--accent:#1f6f8b;--warn:#c2410c;--ok:#2f7d4f;
+  --f:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0f12;--card:#17191f;--fg:#eef0f3;--muted:#9aa3b0;--line:#2a2e37;--accent:#6cc0dc;--warn:#ff8a65;--ok:#6fcf97;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--f);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:1.6rem;margin:8px 0 0}
+h2{font-size:1.2rem;margin:0}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row span:first-child{min-width:0}
+.row span:last-child{text-align:right;flex-shrink:0;max-width:60%}
+.warn{color:var(--warn)}.ok{color:var(--ok)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.day{border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:.8rem}
+.day b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.day.zero b{color:var(--warn)}
+.summary{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;margin:10px 0}
+button{font:600 15px var(--f);background:var(--accent);color:var(--card);border:0;border-radius:10px;padding:12px 16px;cursor:pointer}
+button.link{background:none;color:var(--muted);padding:0;text-decoration:underline;font-weight:400}
+iframe.probe{position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Study progress</h1>
+  <p class="muted" style="margin:0">Every subject, from all of his devices. Answers on this device are never counted.</p>
+  <div id="app"><p class="muted">Loading…</p></div>
+</div>
+<script>
+"use strict";
+/* One entry per subject. endpoint = that subject's Apps Script web app URL (the ENDPOINT in its sync.js).
+   apps = that subject's pages that set window.StudyManifest. Leave endpoint "" until the subject is set up. */
+const SUBJECTS=[
+  {name:"Geography",endpoint:"https://script.google.com/macros/s/AKfycbwA_rs4NWPW_bnP_wCU0H4Azy3Tm4V9kHgqbk6DRNdNg0UFjGNyba8spzSzPwx1BLA/exec",apps:["/geography-games/","/geography-games/swipe/"]},
+  {name:"English",endpoint:"",apps:[]},
+  {name:"Science",endpoint:"",apps:[]}
+];
+const KEY="parent.key",TZ="America/Toronto";
+const app=document.getElementById("app");
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const put=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dayKey=d=>d.toLocaleDateString("en-CA",{timeZone:TZ});
+const when=d=>d?new Date(d).toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:TZ}):"never";
+
+(function migrate(){const o=get("geoParent.key");if(o&&!get(KEY))put(KEY,o)})();
+
+function keyForm(msg){
+  app.innerHTML=`<div class="card"><h2>Parent key</h2><p class="muted" style="margin:6px 0 0">${esc(msg||"Enter the parent key once. It's saved on this device only, and it unlocks all three subjects here and in each app.")}</p>
+    <input id="k" type="password" autocomplete="off" placeholder="Parent key"><button id="save">Show his progress</button></div>`;
+  document.getElementById("save").onclick=()=>{const v=document.getElementById("k").value.trim();if(v){put(KEY,v);load()}};
+}
+
+function summary(s){
+  return fetch(s.endpoint+"?key="+encodeURIComponent(get(KEY)),{credentials:"omit",cache:"no-store",redirect:"follow"})
+    .then(r=>r.json()).then(j=>{if(!j||j.ok!==true)throw new Error(j&&j.error==="key"?"badkey":"failed");return j});
+}
+function manifest(path){
+  return new Promise(res=>{
+    const f=document.createElement("iframe");f.className="probe";f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.src=path;
+    let tries=0;const done=m=>{clearInterval(t);f.remove();res(m)};
+    const t=setInterval(()=>{tries++;let m=null;try{m=f.contentWindow&&f.contentWindow.StudyManifest}catch(e){}
+      if(m)done(JSON.parse(JSON.stringify(m)));else if(tries>75)done(null)},200);
+    document.body.appendChild(f);
+  });
+}
+
+function load(){
+  if(!get(KEY)){keyForm();return}
+  app.innerHTML='<p class="muted">Loading his progress…</p>';
+  const ready=SUBJECTS.filter(s=>s.endpoint);
+  Promise.all(ready.map(s=>Promise.all([summary(s).catch(e=>({error:e.message})),Promise.all(s.apps.map(manifest))])))
+  .then(results=>{
+    if(results.length&&results.every(([j])=>j.error==="badkey")){put(KEY,"");keyForm("That parent key didn't work. It must be at least 12 characters and match PARENT_KEY in each subject's Apps Script.");return}
+    const today=dayKey(new Date());
+    const pills=SUBJECTS.map(s=>{const i=ready.indexOf(s);if(i<0)return `<span class="pill muted">${esc(s.name)}: not set up yet</span>`;
+      const j=results[i][0];if(j.error)return `<span class="pill warn">${esc(s.name)}: couldn't load</span>`;
+      const n=(j.days||{})[today]||0;return `<span class="pill ${n?"ok":"warn"}">${esc(s.name)} today: ${n} answers</span>`}).join("");
+    app.innerHTML=`<div class="summary">${pills}</div>`+ready.map((s,i)=>subjectCard(s,results[i][0],results[i][1])).join("")+
+      `<p class="muted" style="margin:4px 0"><button class="link" id="forget">Forget the parent key on this device</button></p>`;
+    document.getElementById("forget").onclick=()=>{put(KEY,"");keyForm()};
+  });
+}
+
+function subjectCard(s,j,mans){
+  if(j.error==="badkey")return `<div class="card"><h2>${esc(s.name)}</h2><p class="warn">This subject's Apps Script doesn't accept the parent key yet. Set PARENT_KEY there to the same value.</p></div>`;
+  if(j.error)return `<div class="card"><h2>${esc(s.name)}</h2><p class="warn">Couldn't reach its progress sheet. Check the connection and reload.</p></div>`;
+  const items=j.items||{},decks=j.decks||{},days=j.days||{};
+  let strip="";for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*86400000),k=dayKey(d),n=days[k]||0;
+    strip+=`<div class="day${n?"":" zero"}">${esc(d.toLocaleDateString(undefined,{weekday:"short",timeZone:TZ}))}<b>${n}</b></div>`}
+  const appBlocks=mans.filter(Boolean).map(m=>{
+    const rows=m.decks.map(d=>{
+      const sd=decks[m.app+":"+d.id]||{};
+      if(m.decks.length&&d.quiz)return row(d.name,sd.runs?`${sd.runs} quiz${sd.runs>1?"zes":""} · best ${sd.best}% · ${esc(when(sd.lastAt))}`:"no quiz finished yet",!sd.runs);
+      const a=Math.min(Object.keys(items).filter(id=>id.startsWith(m.app+":"+d.id+"-")).length,d.checks);
+      if(sd.runs)return row(d.name,`best ${sd.best}% · ${a}/${d.checks} answered · ${esc(when(sd.lastAt))}`,a<d.checks);
+      if(a)return row(d.name,`${a}/${d.checks} answered, not finished`,true);
+      return row(d.name,"nothing answered yet",true);
+    }).join("");
+    return `<h3>${esc(m.title||m.app)}</h3>${rows}`;
+  }).join("");
+  const names={};mans.filter(Boolean).forEach(m=>Object.entries(m.items||{}).forEach(([id,t])=>names[m.app+":"+id]=t));
+  const miss=Object.entries(items).filter(([id,v])=>v.w>0&&names[id]).sort((a,b)=>b[1].w-a[1].w||a[1].r-b[1].r).slice(0,8)
+    .map(([id,v])=>row(names[id],`missed ${v.w}× · right ${v.r}×`)).join("");
+  const missingMan=mans.some(m=>!m)?`<p class="muted">Some of this subject's decks couldn't be listed. Reload to try again.</p>`:"";
+  return `<div class="card"><h2>${esc(s.name)}</h2><p class="muted" style="margin:2px 0 0">Last answer: ${esc(when(j.lastActive))}</p>
+    <h3>Answers, last 7 days</h3><div class="days">${strip}</div>${appBlocks}${missingMan}
+    ${miss?`<h3>Missed most (first tries)</h3>${miss}`:""}</div>`;
+}
+function row(name,txt,warn){return `<div class="row"><span>${esc(name)}</span><span class="${warn?"warn":"muted"}">${txt}</span></div>`}
+
+load();
+</script>
+</body>
+</html>
