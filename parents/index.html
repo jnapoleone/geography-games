@@ -52,7 +52,7 @@ iframe.probe{position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0}
 const SUBJECTS=[
   {name:"Geography",endpoint:"https://script.google.com/macros/s/AKfycbwA_rs4NWPW_bnP_wCU0H4Azy3Tm4V9kHgqbk6DRNdNg0UFjGNyba8spzSzPwx1BLA/exec",apps:["/geography-games/","/geography-games/swipe/"]},
   {name:"English",endpoint:"https://script.google.com/macros/s/AKfycbwJvnAwPuw_DF35k5DqDlWMkwIec07y3MU2fDwsLTch-OaU7Yman_DqSL_cB_T-yB-z/exec",apps:["/english-games/swipe/","/english-games/fiction-obby/"]},
-  {name:"Science",endpoint:"",apps:[]}
+  {name:"Science",endpoint:"https://script.google.com/macros/s/AKfycbyfIdk8HRTSDfdA7hsgoI2300RxOVMcJEwDwO5XCWy9UzwEuO-qoDtfjjCl3mnFQDtc5A/exec",apps:["/science-games/biology/","/science-games/chemistry/","/science-games/electricity/"]}
 ];
 const KEY="parent.key",TZ="America/Toronto";
 const app=document.getElementById("app");
@@ -111,7 +111,7 @@ function subjectCard(s,j,mans){
     const rows=m.decks.map(d=>{
       const sd=decks[m.app+":"+d.id]||{};
       if(m.decks.length&&d.quiz)return row(d.name,sd.runs?`${sd.runs} quiz${sd.runs>1?"zes":""} · best ${sd.best}% · ${esc(when(sd.lastAt))}`:"no quiz finished yet",!sd.runs);
-      const a=Math.min(Object.keys(items).filter(id=>id.startsWith(m.app+":"+d.id+"-")).length,d.checks);
+      const a=Math.min((Array.isArray(d.qids)?d.qids.filter(q=>items[m.app+":"+q]):Object.keys(items).filter(id=>id.startsWith(m.app+":"+d.id+"-"))).length,d.checks);
       if(sd.runs)return row(d.name,`best ${sd.best}% · ${a}/${d.checks} answered · ${esc(when(sd.lastAt))}`,a<d.checks);
       if(a)return row(d.name,`${a}/${d.checks} answered, not finished`,true);
       return row(d.name,"nothing answered yet",true);
