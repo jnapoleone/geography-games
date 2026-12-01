@@ -122,7 +122,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
   <p class="small" id="syncnote" hidden style="margin:10px 4px 0"></p>
 </div></div>
 
-<script src="../sync.js?v=5"></script>
+<script src="../sync.js?v=6"></script>
 <script>
 /* ---------- Content ----------
    Follows the teacher's CGC1D slides (Oct 16: Earthquakes, Volcanoes & the Rock Cycle; Oct 20: Glaciers;
@@ -889,7 +889,10 @@ document.getElementById("statsbtn").onclick=()=>{
   if(!st.hidden){st.hidden=true;return}
   const fmt=d=>d?new Date(d).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"never";
   const topics=Object.entries(S.topics).map(([k,v])=>[k,v,v.r/(v.r+v.w)]).sort((a,b)=>a[2]-b[2]);
-  st.innerHTML=`<div id="allprog"></div>${window.Parent?`<div class="pm"><div><b>Parent mode</b><span>Go through the questions without them counting toward the progress sheet or this device's scores. Turns off by itself after ${Parent.minutes} minutes of no taps.</span></div><button class="btn${PM()?"":" main"}" id="pmbtn">${PM()?"Turn off parent mode":"Turn on parent mode"}</button></div>`:""}
+  const ss=window.Sync&&Sync.status?Sync.status():null;
+  const syncLine=!ss?"":!ss.endpoint?"Progress sheet is off in this app.":ss.parent?"Not sending: the parent key is saved on this device, so nothing done here counts. If this is his device, tap Forget the key below.":
+    (ss.waiting?`<b style="color:#ff8a65">${ss.waiting} answer${ss.waiting>1?"s":""} waiting to send.</b> `:"All answers sent. ")+`Last sent: ${fmt(ss.lastOk)}.`+(ss.lastFail&&(!ss.lastOk||ss.lastFail>ss.lastOk)?` <span style="color:#ff8a65">Last try failed ${esc(fmt(ss.lastFail.split(" ")[0]))} (${esc(ss.lastFail.split(" ").slice(1).join(" "))}).</span>`:"");
+  st.innerHTML=`<div class="pm" style="display:block"><b>This device</b> <span class="small">· code ${esc((ss&&ss.device||"none").slice(0,4))}</span><span style="display:block;margin-top:4px">${syncLine}</span></div><div id="allprog"></div>${window.Parent?`<div class="pm"><div><b>Parent mode</b><span>Go through the questions without them counting toward the progress sheet or this device's scores. Turns off by itself after ${Parent.minutes} minutes of no taps.</span></div><button class="btn${PM()?"":" main"}" id="pmbtn">${PM()?"Turn off parent mode":"Turn on parent mode"}</button></div>`:""}
     <details style="margin-top:18px"><summary class="small" style="margin:0 4px 6px;cursor:pointer">This device only (tap to show)</summary>
     <div class="statrow"><span>Sessions</span><span>${S.sessions}</span></div>
     <div class="statrow"><span>Last active</span><span>${fmt(S.last)}</span></div>

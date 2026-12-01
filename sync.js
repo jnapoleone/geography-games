@@ -24,6 +24,12 @@ function put(k,v){try{localStorage.setItem(k,v);return true}catch(e){return fals
    It is never logged or sent to the Sheet as a result; it only goes to the read-only summary. */
 var K_KEY="parent.key",K_OLDKEY="geoParent.key";
 (function(){var o=get(K_OLDKEY);if(o){if(!get(K_KEY))put(K_KEY,o);try{localStorage.removeItem(K_OLDKEY)}catch(e){}}})();
+/* What this device's syncing is doing, for the parent panel: device id, parent device or not,
+   answers waiting to send, last successful send and last failure (with why). */
+API.status=function(){
+  var q=0;try{var x=JSON.parse(get(P+"queue"));q=Array.isArray(x)?x.length:0}catch(e){}
+  return{endpoint:!!ENDPOINT,device:get(P+"device")||"",parent:!!get(K_KEY),waiting:q,lastOk:get(P+"lastOk")||"",lastFail:get(P+"lastFail")||""};
+};
 API.parentKey=function(v){
   if(v===undefined)return get(K_KEY)||"";
   if(v){put(K_KEY,v)}else{try{localStorage.removeItem(K_KEY)}catch(e){}}
@@ -142,13 +148,14 @@ function flush(leaving){
     busy=true;
     fetch(ENDPOINT,opts).then(function(r){return r.json()}).then(function(j){
       busy=false;
-      if(!j||j.ok!==true)throw 0;
+      if(!j||j.ok!==true){put(P+"lastFail",new Date().toISOString()+" refused"+(j&&j.error?":"+j.error:""));throw 1}
+      put(P+"lastOk",new Date().toISOString());
       var sent={};batch.forEach(function(e){sent[e.id]=1});
       var left=readQ().filter(function(e){return !sent[e.id]});
       writeQ(left);
       nextTry=0;
       if(left.length)flush();
-    }).catch(function(){busy=false;nextTry=Date.now()+RETRY_MS});
+    }).catch(function(e){busy=false;nextTry=Date.now()+RETRY_MS;if(e!==1)put(P+"lastFail",new Date().toISOString()+" no connection")});
   }catch(e){busy=false}
 }
 
