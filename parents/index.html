@@ -31,8 +31,12 @@ h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut
 .day{border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:.8rem}
 .day b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
 .day.zero b{color:var(--warn)}
-.summary{display:flex;flex-wrap:wrap;gap:8px}
-.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--fg);border:0;border-radius:10px;padding:10px 6px;min-width:0;font-weight:400}
+.tab b{font-size:1rem}.tab span{font-size:.8rem}
+.tab[aria-selected="true"]{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.tab[aria-selected="true"] b{color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;margin:10px 0}
 button{font:600 15px var(--f);background:var(--accent);color:var(--card);border:0;border-radius:10px;padding:12px 16px;cursor:pointer}
 button.link{background:none;color:var(--muted);padding:0;text-decoration:underline;font-weight:400}
@@ -77,9 +81,10 @@ function summary(s){
 function manifest(path){
   return new Promise(res=>{
     const f=document.createElement("iframe");f.className="probe";f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.src=path;
-    let tries=0;const done=m=>{clearInterval(t);f.remove();res(m)};
+    let tries=0,loadedAt=0,fin=false;const done=m=>{if(fin)return;fin=true;clearInterval(t);f.remove();res(m)};
+    f.onload=()=>{loadedAt=Date.now()};
     const t=setInterval(()=>{tries++;let m=null;try{m=f.contentWindow&&f.contentWindow.StudyManifest}catch(e){}
-      if(m)done(JSON.parse(JSON.stringify(m)));else if(tries>75)done(null)},200);
+      if(m)done(JSON.parse(JSON.stringify(m)));else if(tries>75||(loadedAt&&Date.now()-loadedAt>2000))done(null)},200);
     document.body.appendChild(f);
   });
 }
@@ -92,11 +97,18 @@ function load(){
   .then(results=>{
     if(results.length&&results.every(([j])=>j.error==="badkey")){put(KEY,"");keyForm("That parent key didn't work. It must be at least 12 characters and match PARENT_KEY in each subject's Apps Script.");return}
     const today=dayKey(new Date());
-    const pills=SUBJECTS.map(s=>{const i=ready.indexOf(s);if(i<0)return `<span class="pill muted">${esc(s.name)}: not set up yet</span>`;
-      const j=results[i][0];if(j.error)return `<span class="pill warn">${esc(s.name)}: couldn't load</span>`;
-      const n=(j.days||{})[today]||0;return `<span class="pill ${n?"ok":"warn"}">${esc(s.name)} today: ${n} answers</span>`}).join("");
-    app.innerHTML=`<div class="summary">${pills}</div>`+ready.map((s,i)=>subjectCard(s,results[i][0],results[i][1])).join("")+
+    const tabs=ready.map((s,i)=>{const j=results[i][0];
+      const sub=j.error?"couldn't load":`today: ${(j.days||{})[today]||0}`;
+      const cls=j.error?"warn":((j.days||{})[today]?"ok":"warn");
+      return `<button class="tab" role="tab" id="tab-${i}" aria-controls="panel-${i}" data-i="${i}"><b>${esc(s.name)}</b><span class="${cls}">${sub}</span></button>`}).join("");
+    app.innerHTML=`<div class="tabs" role="tablist" aria-label="Subjects">${tabs}</div>`+
+      ready.map((s,i)=>`<div role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}">${subjectCard(s,results[i][0],results[i][1])}</div>`).join("")+
       `<p class="muted" style="margin:4px 0"><button class="link" id="forget">Forget the parent key on this device</button></p>`;
+    const show=i=>{ready.forEach((s,k)=>{const on=k===i;const t=document.getElementById("tab-"+k);t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;document.getElementById("panel-"+k).hidden=!on});
+      put("parent.tab",ready[i].name)};
+    document.querySelectorAll(".tab").forEach(t=>{t.onclick=()=>show(+t.dataset.i);
+      t.onkeydown=e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=(+t.dataset.i+d+ready.length)%ready.length;show(n);document.getElementById("tab-"+n).focus()}}});
+    const saved=ready.findIndex(s=>s.name===get("parent.tab"));show(saved<0?0:saved);
     document.getElementById("forget").onclick=()=>{put(KEY,"");keyForm()};
   });
 }
