@@ -4,7 +4,7 @@ Study games for Grade 9 Geography (CGC1D).
 
 ## Geo Review Base Camp
 
-`index.html` is a quiz and flashcard site for Unit 1 (maps, latitude and longitude, time zones, seasons, plate tectonics), Unit 2 (landform regions of Canada, weather and climate, climate graphs) and Unit 3 (natural resources, water, forestry and fishing, Canada's forests, sustainable development). Exam practice mixes all three units (4 questions from Unit 1, 3 from Unit 2, 3 from Unit 3) for the December exams.
+`index.html` is a quiz and flashcard site for Unit 1 (maps, latitude and longitude, time zones, seasons, plate tectonics), Unit 2 (landform regions of Canada, weather and climate, climate graphs) and Unit 3 (natural resources, water, forestry and fishing, Canada's forests, sustainable development, fisheries history, mining). Exam practice mixes all three units (4 questions from Unit 1, 3 from Unit 2, 3 from Unit 3) for the December exams.
 
 - Quizzes are 10 questions. Missed questions come back at the end until they're answered correctly.
 - Flashcards: tap to flip, then mark each card "Got it" or "Again".
@@ -12,7 +12,7 @@ Study games for Grade 9 Geography (CGC1D).
 
 ## Geo Swipe
 
-`swipe/index.html` is a phone-first card feed (same format as English Swipe) with a deck for each lesson from Oct 16 to Nov 27 (earthquakes and volcanoes through forests and sustainable development), exam review decks for Units 1 and 2, a Unit 3 review deck, Unit 2 test prep, Rematch decks built from the progress Sheet, and mixed review decks.
+`swipe/index.html` is a phone-first card feed (same format as English Swipe) with a deck for each lesson from Oct 16 to Dec 1 (earthquakes and volcanoes through forests and sustainable development), exam review decks for Units 1 and 2, a Unit 3 review deck, Unit 2 test prep, Rematch decks built from the progress Sheet, and mixed review decks.
 
 - Swipe up through explainer cards and quick checks. Missed checks come back a few cards later.
 - "Ones I've missed" replays only the questions answered wrong.

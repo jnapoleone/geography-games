@@ -131,7 +131,9 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
    Nov 3: Unit 2 test review sheet; Nov 5: The Story of Stuff video. Its worksheet is homework, so its numbers are left out;
    Nov 9-13: natural resources, water, aquaculture video, forestry and fishing. Their worksheets, notebook
    questions and research tasks are homework, so their answers are left out;
-   Nov 24: forestry slides; Nov 26–27: sustainable development, oil and meat; Nov 29: Unit 3 review and exam review decks for Units 1 and 2, for the Dec 14–17 exams)
+   Nov 24: forestry slides; Nov 26–27: sustainable development, oil and meat; Nov 29: Unit 3 review and exam review decks for Units 1 and 2, for the Dec 14–17 exams;
+   Nov 30: fisheries and aquaculture slides; Dec 1: mining, extraction and critical minerals slides. Their notebook
+   questions, discovery task and the gold mines reading questions are homework, so their answers (and the reading) are left out)
    plus earlier lessons for review. Textbook Apply It!/Viewpoints questions and the tundra handout questions are
    homework, so they are left out. New cards are appended after the old ones so saved progress ids stay stable.
    Real-world examples come from outside the course. Discovery Task 3 questions (Earthquakes Canada site research,
@@ -139,6 +141,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
 const DECKS={
   ex1:{name:"Exam review: Unit 1",sub:"Maps and BOLTS, projections, latitude and longitude, time zones, seasons, plate tectonics"},
   ex2:{name:"Exam review: Unit 2",sub:"Landform regions, break-move-drop, LOWERN, climate graph math, soil, volcanoes"},
+  mining:{name:"Mining & critical minerals",sub:"$64.3 billion, potash #1, palladium, who buys, tailings ponds"},
+  fishhist:{name:"Fisheries & aquaculture",sub:"Indigenous fishing, cod and Europe, new gear, the collapse, fish farms"},
   u3:{name:"Unit 3 review",sub:"Resources, water, forests, fishing and sustainability, all mixed for the test"},
   forest:{name:"Canada's forests",sub:"369 million ha, forest regions, harvesting, invasive insects, wildfires"},
   sd:{name:"Sustainable development",sub:"The three pillars, the SDGs, oil and the greenhouse effect, meat words"},
@@ -162,7 +166,7 @@ const DECKS={
 };
 const L=(deck,topic,h,b,ex,test)=>({t:"learn",deck,topic,h,b,ex,test});
 const Q=(deck,topic,q,opts,a,why,test)=>({t:"check",deck,topic,q,opts,a,why,test});
-const T=true,LG="Oct 20 lesson",LP="Oct 21 lesson",LS="Oct 22 lesson",LCR="Oct 26 lesson",LPM="Oct 30 lesson",LT="Nov 3 review",LW="Rematch",LSS="Nov 5 lesson",LR="Nov 9 lesson",LWA="Nov 11 lesson",LAQ="Nov 12 lesson",LFF="Nov 13 lesson",LFO="Nov 24 lesson",LSD="Nov 26 lesson",LME="Nov 27 lesson",LU3="Unit 3 review",LEX="Exam review";
+const T=true,LG="Oct 20 lesson",LP="Oct 21 lesson",LS="Oct 22 lesson",LCR="Oct 26 lesson",LPM="Oct 30 lesson",LT="Nov 3 review",LW="Rematch",LSS="Nov 5 lesson",LR="Nov 9 lesson",LWA="Nov 11 lesson",LAQ="Nov 12 lesson",LFF="Nov 13 lesson",LFO="Nov 24 lesson",LSD="Nov 26 lesson",LME="Nov 27 lesson",LU3="Unit 3 review",LEX="Exam review",LFA="Nov 30 lesson",LMI="Dec 1 lesson";
 
 const CARDS=[
 /* ===== EARTHQUAKES ===== */
@@ -738,7 +742,54 @@ Q("ex2","Soil & landscape","Why does the Canadian Shield have so little farmland
 Q("ex2","Volcanoes","A wide, gently sloping volcano like Mauna Loa is built by…",["Runny, low-silica lava","Thick, high-silica lava","Layers of ash only","Glaciers"],0,"Low silica = runny = flows far = gentle shield volcano.",LEX),
 Q("ex2","Volcanoes","A huge eruption empties the magma chamber and the volcano's roof collapses into a bowl. That bowl is a…",["Caldera","Crater lake only","Stratovolcano","Shield volcano"],0,"Crater Lake in Oregon fills one.",LEX),
 Q("ex2","Rock cycle","Which turns igneous rock straight into metamorphic rock?",["Heat and pressure","Melting and cooling","Weathering and erosion","Compaction of sediment"],0,"Metamorphic = changed by heat and pressure.",LEX),
-Q("ex2","Feedback loop","In a \"positive\" feedback loop, positive means…",["The change keeps making itself bigger","The change is good for the planet","The change stops itself","Nothing changes"],0,"Warming → permafrost thaws → more gases → more warming.",LEX)
+Q("ex2","Feedback loop","In a \"positive\" feedback loop, positive means…",["The change keeps making itself bigger","The change is good for the planet","The change stops itself","Nothing changes"],0,"Warming → permafrost thaws → more gases → more warming.",LEX),
+/* ===== FISHERIES & AQUACULTURE (Nov 30) =====
+   Facts from the slides only. Left out (notebook questions): fishing communities, what a weir is and how it works,
+   comparing tools, the American eel's life cycle and decline, whaling, ecological impacts, ways Canada tried to fix
+   overfishing, at-risk species, Indigenous fisheries issues, tuna, and why farms spread disease or why people prefer wild. */
+L("fishhist","Before Europe","Fishing for thousands of years",`<p><b>Indigenous peoples</b> have fished in what is now Canada for <em class="k">thousands of years</em>: the Inuit, Haida, Cree, Huron-Wendat and Mi'kmaq among them.</p><ul><li><b>Tools</b>: gill nets, hoop nets, spears, weirs, stone traps</li><li><b>Species</b>: American eel, Atlantic salmon, lake sturgeon, suckers</li></ul><p>The <b>Vikings</b> at <b>L'Anse aux Meadows</b> were probably drawn partly by the abundant salmon.</p>`,"",LFA),
+Q("fishhist","Before Europe","Which of these was a traditional Indigenous fishing tool?",["Spears","Stern trawlers","Longline factory ships","Sonar"],0,"Gill nets, hoop nets, spears, weirs and stone traps.",LFA),
+Q("fishhist","Before Europe","Where did the Vikings settle in Newfoundland, probably drawn partly by the salmon?",["L'Anse aux Meadows","Halifax","Gros Morne","The Grand Banks"],0,"No direct proof they fished, but salmon were abundant.",LFA),
+L("fishhist","Cod and Europe","Cod brought Europe here",`<ul><li><b>1472</b>: Portuguese boats fishing cod on the <b>Grand Banks</b></li><li><b>John Cabot</b> reported cod so thick you could scoop them up <em class="k">in buckets</em></li><li><b>1600–1640</b>: early settlements and inshore fisheries in Newfoundland. Cod fed the settlers <em class="k">and</em> people back in England</li><li><b>1866</b>: first sockeye salmon fishery and cannery in British Columbia</li></ul>`,"The \"New founde land\" looked like endless plenty.",LFA),
+Q("fishhist","Cod and Europe","Which explorer reported cod so thick you could catch them in buckets?",["John Cabot","Jacques Cartier","Samuel de Champlain","Henry Hudson"],0,"That started centuries of fishing off Newfoundland.",LFA),
+Q("fishhist","Cod and Europe","Much of Newfoundland's early European settlement happened because of…",["Abundant cod","Gold","Fur","Farmland"],0,"Cod fed the colony and England itself.",LFA),
+Q("fishhist","Cod and Europe","Canada's first sockeye salmon fishery and cannery opened in BC in…",["1866","1472","1992","1955"],0,"West coast salmon became a big commercial fishery.",LFA),
+L("fishhist","Gear","Better gear, bigger catches",`<p>Over 500 years, gear got more powerful:</p><ul><li><b>Early 1500s</b>: single-hook hand line</li><li><b>1790s</b>: multiple-hook longline</li><li><b>1840s</b>: gill nets</li><li><b>1870s</b>: traps</li><li><b>1890s</b>: side-hauled bottom trawling</li><li><b>1955</b>: stern-hauled bottom trawling</li></ul>`,"Hand line → longline → nets → traps → trawlers.",LFA),
+Q("fishhist","Gear","Which came LAST in commercial fishing?",["Stern-hauled bottom trawling (1955)","Single-hook hand line","Multiple-hook longline","Gill nets"],0,"Bigger, more powerful gear kept raising the catch.",LFA),
+Q("fishhist","Gear","Why did the fishing industry's output rise so much over 500 years?",["Better technology: bigger, more powerful boats and gear","There were more fish every year","Fishing became illegal","Fewer people fished"],0,"Vessel size, power and tools were the limits.",LFA),
+L("fishhist","Collapse","How the collapse happened",`<ul><li><b>Mid-1980s</b>: Canada led the world in fish exports. Cod and salmon looked endless</li><li><b>Late 1980s</b>: <b>quotas</b> (catch limits) came in. But quotas could be <em class="k">bought and sold</em>, so big players bought up others' quotas</li><li><b>1989–90</b>: quotas were kept <em class="k">higher than scientists recommended</em>; cod were wiped out</li><li><b>1992</b>: the moratorium. About <b>40,000</b> Newfoundlanders lost their jobs. Cod had dropped below <b>1%</b> of what they were before trawling</li><li><b>1990s</b>: Pacific salmon declined; <b>farmed salmon</b> grew</li></ul>`,"",LFA),
+Q("fishhist","Collapse","In the late 1980s, cod quotas were set…",["Higher than scientists recommended","Exactly as scientists recommended","At zero","Only for foreign boats"],0,"So overfishing continued until the stocks crashed.",LFA),
+Q("fishhist","Collapse","About how many people in Newfoundland lost their jobs when the cod fishery closed?",["About 40,000","About 400","About 4 million","About 4,000"],0,"Whole towns depended on the cod.",LFA),
+Q("fishhist","Collapse","What problem came from quotas being transferable?",["Businesses could buy up others' quotas and force out competitors","Nobody was allowed to fish","Quotas became free","Fish could move between oceans"],0,"Quotas meant to protect fish became something to trade.",LFA),
+Q("fishhist","Collapse","By 1992, Atlantic cod had dropped to about what share of their numbers before trawl fishing?",["Less than 1%","About 50%","About 25%","About 90%"],0,"A near-total collapse.",LFA),
+L("fishhist","Aquaculture","Fish farms: aquaculture",`<p><b>Aquaculture</b> = farming fish and other seafood, often in pens, bred to be food.</p><ul><li><b>Benefit</b>: helps avoid <em class="k">over-depleting wild fish</em></li><li><b>Drawback</b>: disease is more likely to spread through farmed populations</li></ul><p>Most of the seafood you've eaten was probably <b>farmed</b>, not wild-caught.</p>`,"",LFA),
+Q("fishhist","Aquaculture","What's one benefit of aquaculture?",["It helps avoid over-depleting wild fish stocks","Farmed fish never get sick","It needs no feed","It catches more wild fish"],0,"Farming instead of catching.",LFA),
+Q("fishhist","Aquaculture","What's one drawback of aquaculture from the slides?",["Disease is more likely to spread through farmed fish","It wipes out all wild fish","It's illegal in Canada","It only works for shellfish"],0,"One of the issues with farmed populations.",LFA),
+/* ===== MINING, EXTRACTION & CRITICAL MINERALS (Dec 1) =====
+   Facts from the slides only (NRCan numbers as given). Left out: the thinking questions, why minerals and diamonds are
+   valuable, the "other" category, why the US is buying less, the discovery task, and the gold mines reading and its questions. */
+L("mining","Numbers","Mining by the numbers (2024)",`<ul><li>Canada produced <b>60+</b> minerals and metals worth <b>$64.3 billion</b>. Metals were over half; <b>gold</b> led at <b>26%</b></li><li>The minerals sector employed <b>438,000</b> people directly</li><li><b>Indigenous Peoples</b>: <b>11%</b> of the mining workforce, among the highest of any industry</li><li>Mineral and metal exports: <b>$153 billion</b>, <b>21%</b> of all Canada's goods exports</li><li>Mining and related activity: <b>5%</b> of GDP</li></ul>`,"History even names eras after what we mined: the Stone, Bronze and Iron Ages.",LMI),
+Q("mining","Numbers","Which metal led Canada's mineral production by value in 2024?",["Gold (26%)","Copper","Iron","Silver"],0,"Metals were over half the total; gold led.",LMI),
+Q("mining","Numbers","About how many people did Canada's minerals sector employ directly in 2024?",["438,000","4,380","43 million","43,800"],0,"Mining, processing and metal manufacturing.",LMI),
+Q("mining","Numbers","Mineral and metal exports were what share of Canada's goods exports in 2024?",["21%","2%","50%","90%"],0,"$153 billion.",LMI),
+Q("mining","Numbers","Indigenous Peoples make up about what share of the mining workforce?",["11%","1%","50%","90%"],0,"Among the highest of any industry.",LMI),
+L("mining","Canada leads","Where Canada leads",`<ul><li><b>#1 in the world for potash</b> (remember the Interior Plains)</li><li>Top five for cobalt, diamonds, gold, indium, nickel, niobium, palladium, platinum, titanium and uranium</li><li><b>4th</b>-largest producer of primary aluminum</li><li><b>Palladium</b> (platinum group, found 1802) goes into cars' <em class="k">catalytic converters</em>, which turn harmful gases into non-toxic ones. That's why thieves steal converters</li></ul>`,"Potash: #1. Aluminum: #4.",LMI),
+Q("mining","Canada leads","Canada is the world's #1 producer of…",["Potash","Oil","Coal","Iron"],0,"Mined from the Interior Plains.",LMI),
+Q("mining","Canada leads","Palladium is used in cars' catalytic converters, which…",["Turn harmful exhaust gases into non-toxic ones","Make the engine faster","Store electricity","Cool the engine"],0,"Its value is why converters get stolen.",LMI),
+Q("mining","Canada leads","Canada ranks where in primary aluminum production?",["4th","1st","20th","Last"],0,"World's fourth-largest.",LMI),
+L("mining","Jobs & trade","Jobs and buyers",`<p>Of the <b>438,000</b> jobs:</p><ul><li><b>~124,000</b> mining and extracting</li><li><b>~89,000</b> <em class="k">primary</em> manufacturing: turning ore into refined metal</li><li><b>~225,000</b> <em class="k">secondary</em> manufacturing: making building materials and machinery from refined metal</li></ul><p>2025 trade: <b>U.S.</b> $129.3 B (down ~9%), <b>U.K.</b> $42.4 B (up 74%, mostly gold), <b>China</b> $27.4 B. The U.S. buys most: iron and steel, aluminum, gold, copper, potash.</p>`,"Primary = ore to metal. Secondary = metal to products.",LMI),
+Q("mining","Jobs & trade","Turning extracted ore into refined metal is…",["Primary manufacturing","Secondary manufacturing","Extraction","Exploration"],0,"Secondary turns refined metal into products.",LMI),
+Q("mining","Jobs & trade","Who was Canada's biggest mineral trade partner in 2025?",["The United States","The United Kingdom","China","Japan"],0,"$129.3 billion, though down about 9%.",LMI),
+Q("mining","Jobs & trade","Mineral trade with the U.K. jumped 74% in 2025, mainly because of…",["Gold exports","Potash","Coal","Diamonds"],0,"A surge in gold.",LMI),
+L("mining","Environment","Mining and the environment",`<p>Concerns that can last for generations:</p><ul><li>Oil spills</li><li><b>Tailings ponds</b>: pools of mining waste. Birds that land on them drink or absorb the water, get burned, and usually die</li><li>Groundwater contamination</li><li>Habitat destruction</li><li>Animal poisonings</li></ul>`,"Unit 2 link: polluted water can soak down into groundwater.",LMI),
+Q("mining","Environment","What usually happens to birds that land on tailings ponds?",["They're poisoned or burned and usually die","Nothing: the water is clean","They nest there safely","They help clean the pond"],0,"Survivors can pass on deformities.",LMI),
+Q("mining","Environment","Which is NOT one of the slides' mining environment concerns?",["More rainfall","Groundwater contamination","Habitat destruction","Oil spills"],0,"Also tailings ponds and animal poisonings.",LMI),
+/* ===== UNIT 3 REVIEW additions (Dec 1): the two newest lessons ===== */
+Q("u3","Mining","Canada is the world's #1 producer of which mineral?",["Potash","Gold","Coal","Diamonds"],0,"Top five in many others, but #1 in potash.",LU3),
+Q("u3","Mining","Gold was what share of Canada's mineral production value in 2024?",["26%","2%","62%","90%"],0,"Metals were over half; gold led.",LU3),
+Q("u3","Mining","A pool of mining waste that's deadly to birds is a…",["Tailings pond","Slough","Kettle lake","Reservoir"],0,"Birds drink or absorb the water and get burned.",LU3),
+Q("u3","Fishing history","Cod quotas in the late 1980s were set…",["Higher than scientists recommended","Lower than scientists recommended","At zero","By other countries"],0,"Then came the 1992 moratorium.",LU3),
+Q("u3","Fishing history","Raising fish in pens as food is…",["Aquaculture","Trawling","Sustained yield","Agribusiness"],0,"It eases pressure on wild stocks.",LU3)
 
 ];
 CARDS.forEach((c,i)=>c.id=c.deck+"-"+i);
