@@ -1001,6 +1001,9 @@ function renderAll(box){
 }
 
 let first="ex1";try{const d=localStorage.getItem(KEY+".deck8");if(d&&(DECKS[d]))first=d}catch(e){}
+/* Links like swipe/#ex2 (from the exam plan) open that deck; #missed opens the missed pile. */
+{const h=location.hash.slice(1);if(DECKS[h]||h==="missed")first=h}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if((DECKS[h]||h==="missed")&&h!==cur)start(h)});
 start(first);
 </script>
 </body>

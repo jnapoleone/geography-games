@@ -97,6 +97,16 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 .swipe-link:hover{background:var(--accent-soft)}
 .swipe-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .parent-mode body{padding-top:28px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.plan h3{font-family:var(--display);font-size:26px;margin:4px 0 6px;letter-spacing:.01em}
+.plan ul{list-style:none;padding:0;margin:10px 0 0}
+.plan li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.plan li b{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.plan li.today{background:var(--accent-soft);margin:0 -10px;padding:9px 10px;border-radius:10px;border-top-color:transparent}
+.plan li.today b{color:var(--accent)}
+.plan li.past{opacity:.55}
+.plan a{color:var(--accent);font-weight:700}
+.plan .cd{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0}
 @media (prefers-reduced-motion:reduce){.card .inner,.track i,.btn,.opt{transition:none}}
 </style>
 
@@ -112,11 +122,31 @@ footer{font-size:13px;color:var(--muted);text-align:center}
     <div><div class="eyebrow">New · Exam review</div><h3>Geo Swipe</h3><p>Phone-first swipe cards: exam review decks for Units 1, 2 and 3, plus resources, water, forests, fishing and sustainable development, and every Unit 1 and 2 lesson.</p></div>
     <div class="actions"><span class="btn primary">Open</span></div>
   </a>
+  <section class="plan" id="plan" aria-labelledby="planh">
+    <div class="eyebrow">Exam plan · 15 to 45 minutes a day</div>
+    <h3 id="planh">Geography exam: Monday, Dec 14, 9:15</h3>
+    <p class="cd" id="plancd"></p>
+    <ul id="planlist">
+      <li data-d="2026-12-09"><b>Wed 9</b><span>Light day (English test tomorrow). Swipe <a href="swipe/#ex1">Exam review: Unit 1</a>.</span></li>
+      <li data-d="2026-12-10"><b>Thu 10</b><span>Swipe <a href="swipe/#ex2">Exam review: Unit 2</a>.</span></li>
+      <li data-d="2026-12-11"><b>Fri 11</b><span>Last day of classes. Swipe <a href="swipe/#u3">Unit 3 review</a>, then <a href="swipe/#mining">Mining</a> and <a href="swipe/#fishhist">Fisheries</a>.</span></li>
+      <li data-d="2026-12-12"><b>Sat 12</b><span>Unit 3 lessons: <a href="swipe/#forest">Canada's forests</a>, <a href="swipe/#sd">Sustainable development</a>, <a href="swipe/#water">Water</a>. Then one Exam practice quiz below.</span></li>
+      <li data-d="2026-12-13"><b>Sun 13</b><span>Exam practice below, twice. Then <a href="swipe/#missed">Ones I've missed</a> in Swipe and the Unit 1–3 flashcards. Pack pens, early night.</span></li>
+      <li data-d="2026-12-14"><b>Mon 14</b><span><b>Geography exam, 9:15.</b> Breakfast. Flashcards only, nothing new.</span></li>
+    </ul>
+  </section>
   <main id="app"></main>
   <footer>Study practice only. Not for handing in.</footer>
   <p class="foot-sync" id="syncnote" hidden style="color:var(--muted);font-size:14px;margin-top:8px"></p>
 </div>
 
+<script>
+/* Exam plan: highlight today, fade past days, count down to the Geography exam (Mon Dec 14, 2026, school schedule). */
+(function(){const d=new Date(),t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+document.querySelectorAll("#planlist li").forEach(li=>{if(li.dataset.d===t)li.classList.add("today");else if(li.dataset.d<t)li.classList.add("past")});
+const n=Math.round((new Date("2026-12-14T00:00")-new Date(t+"T00:00"))/864e5),el=document.getElementById("plancd");
+if(n>1)el.textContent=n+" days to go";else if(n===1)el.textContent="Tomorrow. Early night.";else if(n===0)el.textContent="Today. You've got this.";else document.getElementById("plan").hidden=true})();
+</script>
 <script src="sync.js?v=6"></script>
 <script>
 if(window.Sync&&Sync.on){const n=document.getElementById("syncnote");n.textContent=Sync.note;n.hidden=false}

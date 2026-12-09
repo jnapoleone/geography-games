@@ -33,7 +33,7 @@ To preview, serve the repo root, for example with `python3 -m http.server`, and 
 
 ## Schedule
 
-- Final exams run December 14–17, 2026, one exam a day. The Geography date isn't known yet. Exam review exists: Swipe decks `ex1` and `ex2` plus `u3`, and Base Camp's Exam practice quiz. Add anything taught before the exam to them, and a Rematch deck from the progress Sheet's misses a few days before.
+- Final exams run December 14–17, 2026, one exam a day. **Geography is Mon Dec 14 at 9:15** (school schedule); English is Tue Dec 15 and Science Thu Dec 17. Base Camp has a day-by-day exam plan (`#plan`, Dec 9–14) that links Swipe decks by hash (`swipe/#ex1`, `#missed`). Exam review exists: Swipe decks `ex1` and `ex2` plus `u3`, and Base Camp's Exam practice quiz. Add anything taught before the exam to them, and a Rematch deck from the progress Sheet's misses a few days before.
 
 ## Content rules (from the repo's history and comments)
 
