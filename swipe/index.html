@@ -139,7 +139,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
    Real-world examples come from outside the course. Discovery Task 3 questions (Earthquakes Canada site research,
    early warning, building design, badlands) are homework, so they are left out. */
 const DECKS={
-  rm:{name:"Exam rematch",sub:"Your misses from the app and the Unit 3 test: water, forests, fishing, climate, maps"},
+  rm:{name:"Exam rematch",sub:"Your misses from the app and the Unit 3 test: water, forests, fishing, climate, maps, time zones"},
   ex1:{name:"Exam review: Unit 1",sub:"Maps and BOLTS, projections, latitude and longitude, time zones, seasons, plate tectonics"},
   ex2:{name:"Exam review: Unit 2",sub:"Landform regions, break-move-drop, LOWERN, climate graph math, soil, volcanoes"},
   mining:{name:"Mining & critical minerals",sub:"$64.3 billion, potash #1, palladium, who buys, tailings ponds"},
@@ -848,7 +848,16 @@ Q("rm","Regions & resources","Nickel, uranium, gold, copper and zinc are mined m
 Q("rm","Regions & resources","Potash, coal, oil and lots of farming describe which region?",["Interior Plains","Canadian Shield","Cordillera","Appalachians"],0,"Flat, sedimentary rock.",LRM),
 Q("rm","Regions & resources","Hardwood comes from…",["Deciduous trees","Conifers","Old-growth only","Shrubs"],0,"Maple, oak, birch.",LRM),
 Q("rm","Regions & resources","A forest that has never been logged is…",["Old-growth","Second-growth","A plantation","Deforested"],0,"Old trees, never cut.",LRM),
-Q("rm","Regions & resources","A growing season from April to October is how long?",["214 days","183 days","153 days","245 days"],0,"30+31+30+31+31+30+31.",LRM)
+Q("rm","Regions & resources","A growing season from April to October is how long?",["214 days","183 days","153 days","245 days"],0,"30+31+30+31+31+30+31.",LRM),
+L("rm","Time zones","Time zones and the Date Line",`<ul><li>Canada has <b>6</b> time zones: Pacific, Mountain, Central, Eastern, Atlantic, Newfoundland (a half hour ahead of Atlantic)</li><li>Going <b>east</b>, clocks go <em class="k">later</em>: 8:00 pm in Vancouver is <b>11:00 pm</b> in Toronto</li><li>Crossing the <b>International Date Line</b> going <b>west</b>, the date goes <em class="k">forward</em> a day; going east, it goes back</li></ul>`,"The Sun rises in the east, so the east is always ahead.",LRM),
+Q("rm","Time zones","It's 8:00 pm in Vancouver (Pacific). What time is it in Toronto (Eastern)?",["11:00 pm","5:00 pm","9:00 pm","8:00 am"],0,"Three zones east = three hours later.",LRM),
+Q("rm","Time zones","How many time zones does Canada have?",["6","4","5","24"],0,"Newfoundland has its own half-hour zone.",LRM),
+Q("rm","Time zones","You fly west across the International Date Line. The date…",["Goes forward a day","Goes back a day","Stays the same","Goes forward an hour"],0,"West across the line: skip ahead.",LRM),
+L("rm","Lines & plates","Lines on the globe, and plates",`<ul><li>All <b>meridians</b> meet at the <em class="k">North and South Poles</em></li><li>1° of latitude is about <b>111 km</b></li><li>Tectonic plates are pieces of the <b>lithosphere</b>: the crust plus the solid top of the mantle</li><li>Two <b>ocean plates</b> collide: one sinks and a chain of volcanic islands forms, a <b>volcanic island arc</b> (Japan)</li></ul>`,"Lithosphere = litho (rock) + sphere.",LRM),
+Q("rm","Lines & plates","Where do all the meridians meet?",["At the North and South Poles","At the Equator","At Greenwich","They never meet"],0,"Parallels never meet; meridians meet at the poles.",LRM),
+Q("rm","Lines & plates","Two lines of latitude 1° apart are about how far apart?",["111 km","1 km","1,000 km","11 km"],0,"Remember 111.",LRM),
+Q("rm","Lines & plates","Tectonic plates are made of the…",["Lithosphere","Atmosphere","Outer core","Hydrosphere"],0,"Crust + solid upper mantle.",LRM),
+Q("rm","Lines & plates","Two ocean plates collide and a chain of volcanic islands forms, like Japan. That's a…",["Volcanic island arc","Hot spot","Rift valley","Fold mountain"],0,"Ocean meets ocean → island arc.",LRM)
 
 ];
 CARDS.forEach((c,i)=>c.id=c.deck+"-"+i);
