@@ -1074,5 +1074,6 @@ let first="ex1";try{const d=localStorage.getItem(KEY+".deck8");if(d&&(DECKS[d]))
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if((DECKS[h]||h==="missed")&&h!==cur)start(h)});
 start(first);
 </script>
+<script>/* Came from Today's list (geography-games/today/): the back arrow returns there. */try{if(sessionStorage.getItem("fromToday"))document.querySelectorAll("a.home,a.ic").forEach(a=>{a.href="/geography-games/today/";a.setAttribute("aria-label","Back to Today's list")})}catch(e){}</script>
 </body>
 </html>
