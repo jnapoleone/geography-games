@@ -8,6 +8,7 @@ Study games for one student's Grade 9 Geography course (Ontario CGC1D), served a
 
 - `index.html`: Geo Review Base Camp, with 10-question quizzes and flip flashcards for Units 1, 2 and 3.
 - `swipe/index.html`: Geo Swipe, a phone-first vertical card feed with lesson-by-lesson decks. Most new content goes here.
+- `today/index.html`: Today's list, the single exam-week checklist for all three subjects (Dec 12–17); the subjects' own day-by-day plans are hidden in favour of it, so change the plan here. Its `PLAN` links decks by hash in each app (`/english-games/swipe/#exam`, `/science-games/biology/#boss`, Base Camp `#quiz-mix`/`#cards-u1`). Tapping a step sets sessionStorage `fromToday`, and every linked app then points its back arrow at the list. A step ticks itself off when that device's app saved a finish of the deck on or after the step's day, wherever he opened it: `decks[id].fin` in each Swipe (Geography and English save it since Dec 12), `boss.last` in Science, `geo-runs` in Base Camp. Unfinished steps carry over, soonest exam first, until that subject's exam: he isn't expected to follow the plan to the day.
 - `sync.js`: shared by both pages. It handles progress sync and parent mode.
 - `sync/Code.gs`: the Apps Script receiver pasted into the private progress Sheet. It isn't served by the site.
 
