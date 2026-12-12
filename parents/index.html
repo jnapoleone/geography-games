@@ -119,6 +119,23 @@ function subjectCard(s,j,mans){
   const items=j.items||{},decks=j.decks||{},days=j.days||{};
   let strip="";for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*86400000),k=dayKey(d),n=days[k]||0;
     strip+=`<div class="day${n?"":" zero"}">${esc(d.toLocaleDateString(undefined,{weekday:"short",timeZone:TZ}))}<b>${n}</b></div>`}
+  /* Today: which decks the answers came from. Each question's latest answer time (items[].last) says whether it was
+     answered today, so this counts different questions per deck; the day strip counts every answer, repeats included. */
+  const today=dayKey(new Date()),isToday=t=>!!t&&dayKey(new Date(t))===today,seen=new Set();
+  const todayRows=mans.filter(Boolean).flatMap(m=>m.decks.map(d=>{
+    const ids=(Array.isArray(d.qids)?d.qids.map(q=>m.app+":"+q):Object.keys(items).filter(id=>id.startsWith(m.app+":"+d.id+"-")))
+      .filter(id=>items[id]&&isToday(items[id].last)&&!seen.has(id));
+    ids.forEach(id=>seen.add(id));
+    const sd=decks[m.app+":"+d.id]||{},quiz=isToday(sd.lastAt)?`quiz finished, last score ${esc(String(sd.lastScore).replace("of","/"))}`:"";
+    if(!ids.length&&!quiz)return "";
+    const lastAt=ids.map(id=>items[id].last).sort().pop()||sd.lastAt;
+    const parts=[ids.length?`${ids.length} question${ids.length>1?"s":""}`:"",quiz,`last ${esc(new Date(lastAt).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",timeZone:TZ}))}`].filter(Boolean);
+    return row((mans.filter(Boolean).length>1?(m.title||m.app)+" · ":"")+d.name,parts.join(" · "));
+  })).join("");
+  const other=Object.keys(items).filter(id=>!seen.has(id)&&isToday(items[id].last)).length;
+  const todayBlock=`<h3>Today (${days[today]||0} answers)</h3>`+(todayRows||other?todayRows+(other?row("Other questions",`${other}`):"")+
+    `<p class="muted" style="margin:6px 0 0;font-size:.85rem">Different questions per deck. The total counts every answer, so it includes repeats and retries of missed ones.</p>`
+    :`<p class="muted" style="margin:0">Nothing answered yet today.</p>`);
   const appBlocks=mans.filter(Boolean).map(m=>{
     const rows=m.decks.map(d=>{
       const sd=decks[m.app+":"+d.id]||{};
@@ -135,7 +152,7 @@ function subjectCard(s,j,mans){
     .map(([id,v])=>row(names[id],`missed ${v.w}× · right ${v.r}×`)).join("");
   const missingMan=mans.some(m=>!m)?`<p class="muted">Some of this subject's decks couldn't be listed. Reload to try again.</p>`:"";
   return `<div class="card"><h2>${esc(s.name)}</h2><p class="muted" style="margin:2px 0 0">Last answer: ${esc(when(j.lastActive))}</p>
-    <h3>Answers, last 7 days</h3><div class="days">${strip}</div>${appBlocks}${missingMan}
+    ${todayBlock}<h3>Answers, last 7 days</h3><div class="days">${strip}</div>${appBlocks}${missingMan}
     ${miss?`<h3>Missed most (first tries)</h3>${miss}`:""}</div>`;
 }
 function row(name,txt,warn){return `<div class="row"><span>${esc(name)}</span><span class="${warn?"warn":"muted"}">${txt}</span></div>`}
