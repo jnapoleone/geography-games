@@ -335,8 +335,8 @@ function showCard(st){
     else if(e.key==="ArrowRight") got();
   };
 }
-/* Finished quizzes and flashcard rounds, counted for Today's list (today/), which ticks a step off when its count goes up. */
-function bumpRuns(k){ const r = store.get("runs") || {}; r[k] = (r[k]||0) + 1; store.set("runs", r); }
+/* When each quiz or flashcard round was last finished, for Today's list (today/): geo-runs = {"quiz-mix": ms, "cards-u1": ms, ...}. */
+function bumpRuns(k){ const r = store.get("runs") || {}; r[k] = Date.now(); store.set("runs", r); }
 /* Links can open a quiz or flashcards directly: #quiz-mix, #cards-u1 ... */
 function fromHash(){
   const m = /^#(quiz|cards)-(\w+)$/.exec(location.hash), d = m && DECKS.find(x => x.id===m[2]);
