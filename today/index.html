@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="apple-mobile-web-app-title" content="Today">
+<meta name="apple-mobile-web-app-title" content="Geography today">
 <meta name="theme-color" content="#f4f6f8">
-<title>Today: exam study</title>
+<title>Geography: today</title>
 <style>
-/* One page for exam week, all three subjects: today's short list, one button per deck, nothing else.
+/* Today's list for exam week, one subject only: today's short list, one button per deck, nothing else.
    Every deck opens in the same tab, and its back arrow returns here (sessionStorage "fromToday").
    A step ticks itself off when the app on this device saved a finish of that deck on or after the step's day,
    wherever he opened it; he can also tick it by hand. Unfinished steps carry over until that subject's exam.
@@ -40,7 +40,7 @@ h1{font-size:1.9rem;line-height:1.1;margin:4px 0 6px}
 .item.done b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
 .item.done .tick{color:var(--ok)}
 .item.done .tick i{background:var(--ok);border-color:var(--ok);color:var(--card)}
-.geo{--c:var(--geo)}.eng{--c:var(--eng)}.sci{--c:var(--sci)}
+.item{--c:var(--accent)}
 .next,.from{margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.7rem;letter-spacing:.04em;vertical-align:1px}
 .next{background:var(--c);color:var(--card)}
 .from{border:1px solid currentColor;color:var(--muted)}
@@ -61,65 +61,54 @@ summary{cursor:pointer;font-weight:600}
 <div class="wrap">
   <h1 id="title">Today</h1>
   <p class="lead" id="lead"></p>
-  <p class="muted small" style="margin:0">Start with <b>Next</b>. A deck ticks itself off when you finish it, wherever you opened it. Anything you don't get to moves to tomorrow.</p>
+  <p class="muted small" style="margin:0" id="howto">Start with <b>Next</b>. A deck ticks itself off when you finish it, wherever you opened it. Anything you don't get to moves to tomorrow.</p>
   <div class="list" id="list"></div>
   <div class="alldone" id="alldone"><b>Done for today.</b> Nice work. That's everything on the list.</div>
-  <details id="week"><summary>The rest of exam week</summary><div id="days"></div></details>
+  <details id="week"><summary>Coming up before the exam</summary><div id="days"></div></details>
   <p class="muted small note" id="pnote" hidden>Parent view: ticks on this device aren't saved.</p>
 </div>
 <script>
 "use strict";
+/* ONE SUBJECT PER SITE. This same file is in all three repos (geography-games/today/, english-games/today/,
+   science-games/today/); only SUBJECT differs. Keep the copies identical otherwise, PLAN included. */
+const SUBJECT="Geography";
 /* Apps, by short name: where the page is and how to read "finished" from what it saves on this device. */
 const APPS={
-  geo:  {s:"Geography",cls:"geo",url:"/geography-games/swipe/#",key:"geoSwipe.v1"},
-  base: {s:"Geography",cls:"geo",url:"/geography-games/#",key:"geo-runs"},
-  eng:  {s:"English",cls:"eng",url:"/english-games/swipe/#",key:"englishSwipe.v1"},
-  bio:  {s:"Science",cls:"sci",url:"/science-games/biology/#",key:"biologySwipe.v2"},
-  chem: {s:"Science",cls:"sci",url:"/science-games/chemistry/#",key:"chemSwipe.v1"},
-  space:{s:"Science",cls:"sci",url:"/science-games/space/#",key:"spaceSwipe.v1"},
-  elec: {s:"Science",cls:"sci",url:"/science-games/electricity/#",key:"electricitySwipe.v1"}
+  geo:  {s:"Geography",url:"/geography-games/swipe/#",key:"geoSwipe.v1"},
+  base: {s:"Geography",url:"/geography-games/#",key:"geo-runs"},
+  eng:  {s:"English",url:"/english-games/swipe/#",key:"englishSwipe.v1"},
+  bio:  {s:"Science",url:"/science-games/biology/#",key:"biologySwipe.v2"},
+  chem: {s:"Science",url:"/science-games/chemistry/#",key:"chemSwipe.v1"},
+  space:{s:"Science",url:"/science-games/space/#",key:"spaceSwipe.v1"},
+  elec: {s:"Science",url:"/science-games/electricity/#",key:"electricitySwipe.v1"}
 };
-/* Each day: [date, heading, sentence, items]. Item: [app, deck, name, minutes, part?]. A part starts a new sub-heading. */
-const PLAN=[
- ["2026-12-12","Saturday","Geography exam is <b>Monday at 9:15</b>, so Geography comes first. Then two short English decks.",[
-   ["geo","rm","Exam rematch",15],
-   ["base","quiz-mix","Exam practice quiz (10 questions)",10],
-   ["eng","test","On the test",10],
-   ["eng","devices","Writer's tricks",10]]],
- ["2026-12-13","Sunday","Geography exam is <b>tomorrow at 9:15</b>. Mostly Geography today. Early night.",[
-   ["base","quiz-mix","Exam practice quiz (10 questions)",10],
-   ["geo","rm","Exam rematch",15],
-   ["geo","missed","Ones I've missed",10],
-   ["eng","exam","Exam mix",15]]],
- ["2026-12-14","Monday","<b>Geography exam at 9:15.</b> English is tomorrow at 9:15.",[
-   ["base","cards-mix","Flashcards: a quick look, nothing new",10,"Before the exam"],
-   ["eng","format","Exam format",10,"After school"],
-   ["eng","missed","Ones I've missed",10],
-   ["space","boss","Earth & Space review",15]]],
- ["2026-12-15","Tuesday","<b>English exam at 9:15.</b> Bring two pens, Macbeth and Fifteen Dogs. Science is Thursday.",[
-   ["chem","boss","Chemistry review",15,"After school"]]],
- ["2026-12-16","Wednesday","Science review day. <b>Science exam is tomorrow at 9:15.</b>",[
-   ["bio","exam","Biology practice test",15],
-   ["chem","test","Chemistry practice test",15],
-   ["elec","boss","Electricity review",10],
-   ["bio","boss","Biology review",10],
-   ["space","boss","Earth & Space review",10]]],
- ["2026-12-17","Thursday","<b>Science exam at 9:15.</b> Before school, only the ones you still get wrong.",[
-   ["bio","missed","Biology: ones I've missed",3],
-   ["space","missed","Earth & Space: ones I've missed",3],
-   ["elec","missed","Electricity: ones I've missed",3],
-   ["chem","missed","Chemistry: ones I've missed",3]]]
-];
-const TZ="America/Toronto",K="today.v1";
 const EXAM={Geography:"2026-12-14",English:"2026-12-15",Science:"2026-12-17"};
+const EXAM_NOTE={Geography:"Flashcards only, nothing new.",English:"Bring two pens, Macbeth and Fifteen Dogs.",Science:"Before school, only the ones you still get wrong."};
+/* Each day: [date, items]. Item: [app, deck, name, minutes]. Each site shows only its own subject's items. */
+const PLAN=[
+ ["2026-12-12",[["geo","rm","Exam rematch",15],["base","quiz-mix","Exam practice quiz (10 questions)",10],
+   ["eng","test","On the test",10],["eng","devices","Writer's tricks",10]]],
+ ["2026-12-13",[["base","quiz-mix","Exam practice quiz (10 questions)",10],["geo","rm","Exam rematch",15],["geo","missed","Ones I've missed",10],
+   ["eng","exam","Exam mix",15]]],
+ ["2026-12-14",[["base","cards-mix","Flashcards: a quick look before the exam",10],
+   ["eng","format","Exam format",10],["eng","missed","Ones I've missed",10],
+   ["space","boss","Earth & Space review",15]]],
+ ["2026-12-15",[["chem","boss","Chemistry review",15]]],
+ ["2026-12-16",[["bio","exam","Biology practice test",15],["chem","test","Chemistry practice test",15],["elec","boss","Electricity review",10],
+   ["bio","boss","Biology review",10],["space","boss","Earth & Space review",10]]],
+ ["2026-12-17",[["bio","missed","Biology: ones I've missed",3],["space","missed","Earth & Space: ones I've missed",3],
+   ["elec","missed","Electricity: ones I've missed",3],["chem","missed","Chemistry: ones I've missed",3]]]
+].map(([d,items])=>[d,items.filter(([app])=>APPS[app].s===SUBJECT)]);
+const TZ="America/Toronto",K="today.v1",EX=EXAM[SUBJECT];
 const DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const dow=k=>DOW[new Date(k+"T12:00").getDay()];
 const dayKey=d=>d.toLocaleDateString("en-CA",{timeZone:TZ});
 const dayStart=k=>Date.parse(k+"T00:00:00-05:00"); /* Toronto is UTC-5 all of December */
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
 const isParent=()=>{try{return !!localStorage.getItem("parent.key")||Number(localStorage.getItem("geoParent.until")||0)>Date.now()}catch(e){return true}};
 const save=v=>{if(isParent())return;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-/* When this device last finished the deck, however he got to it (ms, 0 = never). Every app saves this already. */
+/* When this device last finished the deck, however he got to it (ms, 0 = never). */
 function finishedAt(app,deck){
   const s=read(APPS[app].key);
   if(app==="base")return Number(s[deck])||0;
@@ -129,57 +118,55 @@ function finishedAt(app,deck){
 /* Geography and English "Ones I've missed" with nothing in the pile: nothing to do. */
 const emptyPile=(app,deck)=>deck==="missed"&&(app==="geo"||app==="eng")&&!Object.values(read(APPS[app].key).miss||{}).some(v=>v>0);
 
-/* Today's steps: today's plan, plus anything from earlier days not done yet, as long as that subject's exam
-   is still ahead. Soonest exam first. A step done today stays on the list, ticked, until tomorrow. */
+/* Today's steps: today's plan plus anything from earlier days not done yet (until the exam).
+   A step done today stays on the list, ticked, until tomorrow. */
 function steps(today){
   const st=read(K),ticks=st.ticks||{},t0=dayStart(today),out=[],seen=new Set();
-  const days=PLAN.filter(p=>p[0]<=today).reverse(); /* today first, so a deck planned today wins over an older copy */
-  days.forEach(([d,,,items])=>items.forEach(([app,deck,name,min,part],n)=>{
-    const subj=APPS[app].s,id=app+":"+deck;
-    if(d<today&&today>=EXAM[subj])return;
+  PLAN.filter(p=>p[0]<=today).reverse().forEach(([d,items])=>items.forEach(([app,deck,name,min],n)=>{
+    const id=app+":"+deck;
+    if(d<today&&today>=EX)return;
     if(seen.has(id))return;
     const since=dayStart(d),fin=finishedAt(app,deck),tick=Number(ticks[id+"@"+d])||0;
     const doneAt=Math.max(fin>=since?fin:0,tick)||(emptyPile(app,deck)?Date.now():0);
     if(d<today&&doneAt&&doneAt<t0)return; /* finished on an earlier day: gone */
     seen.add(id);
-    out.push({app,deck,name,min,part:d===today?part:"",d,n,id,subj,done:!!doneAt,empty:emptyPile(app,deck),late:d<today});
+    out.push({app,deck,name,min,d,n,id,done:!!doneAt,empty:emptyPile(app,deck),late:d<today});
   }));
-  return out.sort((a,b)=>EXAM[a.subj].localeCompare(EXAM[b.subj])||(a.d===b.d?a.n-b.n:a.d.localeCompare(b.d)));
+  return out.sort((a,b)=>a.d===b.d?a.n-b.n:a.d.localeCompare(b.d));
+}
+function examLine(today){
+  const days=Math.round((dayStart(EX)-dayStart(today))/864e5);
+  if(days<0)return `Your ${SUBJECT} exam is done. Well done.`;
+  if(days===0)return `<b>${SUBJECT} exam today at 9:15.</b> ${EXAM_NOTE[SUBJECT]}`;
+  return `${SUBJECT} exam: <b>${days===1?"tomorrow":dow(EX)} at 9:15</b>.`;
 }
 
 function render(){
-  const today=dayKey(new Date());
-  let i=PLAN.findIndex(p=>p[0]===today);
-  if(i<0&&today<PLAN[0][0])i=0;
-  if(i<0&&today>PLAN[PLAN.length-1][0]){document.getElementById("title").textContent="Exams are done";
-    document.getElementById("lead").textContent="That's every exam. Well done.";document.getElementById("list").innerHTML="";document.getElementById("week").hidden=true;return}
-  const day=i>=0?PLAN[i]:null,list=steps(day?day[0]:today);
-  document.getElementById("title").textContent=`Today · ${day?day[1]:DOW[new Date(today+"T12:00").getDay()]}`;
-  const late=list.filter(x=>x.late&&!x.done).length;
-  document.getElementById("lead").innerHTML=(day?day[2]:"")+(late?` <span class="muted">Plus ${late} from earlier, mixed in. Soonest exam first.</span>`:"");
-  const next=list.find(x=>!x.done);
-  let html="",lastPart="";
+  const today=dayKey(new Date()),list=today>EX?[]:steps(today);
+  document.getElementById("title").textContent=`${SUBJECT} · ${dow(today)}`;
+  const late=list.filter(x=>x.late&&!x.done).length,next=list.find(x=>!x.done);
+  const later=PLAN.find(p=>p[0]>today&&p[1].length);
+  document.getElementById("lead").innerHTML=examLine(today)+(late?` <span class="muted">${late} left from earlier ${late>1?"are":"is"} on the list too.</span>`:"");
+  let html="";
   list.forEach((x,k)=>{
-    const A=APPS[x.app];
-    if(x.part&&x.part!==lastPart)html+=`<div class="part">${esc(x.part)}</div>`;lastPart=x.part||lastPart;
-    const tag=x===next?'<span class="next">Next</span>':x.late&&!x.done?`<span class="from">From ${DOW[new Date(x.d+"T12:00").getDay()]}</span>`:"";
-    html+=`<div class="item ${A.cls}${x.done?" done":""}${x===next?" isnext":""}"><a href="${A.url+x.deck}">
-      <span class="sub">${A.s}${tag}</span><b>${esc(x.name)}</b><span class="min">${x.empty?"Nothing missed. Skip it.":`about ${x.min} min`}</span></a>
+    const tag=x===next?'<span class="next">Next</span>':x.late&&!x.done?`<span class="from">From ${dow(x.d)}</span>`:"";
+    html+=`<div class="item${x.done?" done":""}${x===next?" isnext":""}"><a href="${APPS[x.app].url+x.deck}">
+      <span class="sub">Step ${k+1}${tag}</span><b>${esc(x.name)}</b><span class="min">${x.empty?"Nothing missed. Skip it.":`about ${x.min} min`}</span></a>
       <button class="tick" data-k="${x.id}@${x.d}" aria-pressed="${x.done}" aria-label="${x.done?"Done. Tap to undo":"Mark done"}"><i>${x.done?"✓":""}</i>${x.done?"Done":"Mark done"}</button></div>`;
   });
-  document.getElementById("list").innerHTML=html||'<p class="muted">Nothing planned for today.</p>';
+  if(!list.length&&today<=EX)html=today===EX?`<div class="alldone on"><b>Nothing else to study.</b> Good luck!</div>`:`<div class="alldone on"><b>No ${SUBJECT} today.</b> ${later?`Next ${SUBJECT}: ${dow(later[0])}.`:""}</div>`;
+  document.getElementById("list").innerHTML=html;
+  document.getElementById("howto").hidden=!list.length;
   document.getElementById("alldone").classList.toggle("on",!!list.length&&!next);
   document.querySelectorAll(".item a").forEach(a=>a.onclick=()=>{try{sessionStorage.setItem("fromToday","1")}catch(e){}});
   document.querySelectorAll(".tick").forEach(b=>b.onclick=()=>{const st=read(K),t=st.ticks||(st.ticks={});
-    if(b.getAttribute("aria-pressed")==="true"){delete t[b.dataset.k];
-      /* undo a tick; a deck the app recorded as finished stays done */}
+    if(b.getAttribute("aria-pressed")==="true")delete t[b.dataset.k]; /* a deck the app recorded as finished stays done */
     else t[b.dataset.k]=Date.now();
     save(st);render()});
-  const cur=day?day[0]:today;
-  document.getElementById("days").innerHTML=PLAN.filter(p=>p[0]>cur).map(p=>
-    `<div class="day"><h3>${esc(p[1])}, Dec ${+p[0].slice(8)}</h3><p style="margin:2px 0 0" class="small">${p[2]}</p>
-     <ul>${p[3].map(([app,,name])=>`<li>${APPS[app].s}: ${esc(name)}</li>`).join("")}</ul></div>`).join("");
-  document.getElementById("week").hidden=!PLAN.some(p=>p[0]>cur);
+  const rest=PLAN.filter(p=>p[0]>today&&p[1].length);
+  document.getElementById("days").innerHTML=rest.map(([d,items])=>
+    `<div class="day"><h3>${dow(d)}, Dec ${+d.slice(8)}${d===EX?" · exam day":""}</h3><ul>${items.map(([,,name])=>`<li>${esc(name)}</li>`).join("")}</ul></div>`).join("");
+  document.getElementById("week").hidden=!rest.length;
   document.getElementById("pnote").hidden=!isParent();
 }
 render();
