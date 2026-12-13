@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Break, move, drop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Break, move, drop: weathering, erosion, deposition as four animated diagrams, then quick checks.
+   A standalone explainer: nothing is saved or sent. Wording follows the Swipe decks (test, weak, ex2, glaciers).
+   Animations play when a diagram scrolls into view; "Play again" restarts it. Reduced motion shows the end state. */
+:root{--bg:#E8EFEC;--surface:#F8FBFA;--ink:#10312C;--muted:#4F6C65;--line:#C5D4CF;--accent:#D9581A;--accent-soft:#F6DDCF;
+  --good:#1B7F53;--good-soft:#D6EEE2;--bad:#B8342F;--bad-soft:#F5DAD8;
+  --rock:#8C8579;--rock2:#A39C90;--soil:#B58B5E;--soil2:#9C7448;--water:#4A9FD8;--water2:#BFE0F5;--ice:#E4F4FD;--iceline:#8CC6E8;--sand:#E3C27A;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1A18;--surface:#132623;--ink:#E2EEEA;--muted:#93AEA6;--line:#274340;--accent:#FF8748;--accent-soft:#3A2418;
+  --good:#53C893;--good-soft:#163A2B;--bad:#FF7B73;--bad-soft:#3D1D1C;--water2:#1F4D6B;--ice:#2A4B5C;--iceline:#6FB3DA;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);
+  padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:620px;margin:0 auto}
+a.back{color:var(--accent);font-weight:700;text-decoration:none}
+h1{font:800 clamp(40px,11vw,56px)/.95 var(--display);text-transform:uppercase;margin:14px 0 8px;letter-spacing:.01em}
+h1 span{color:var(--accent)}
+.lede{margin:0 0 14px;font-size:1.1rem}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.trio div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.trio b{display:block;font:800 26px/1 var(--display);text-transform:uppercase;color:var(--accent)}
+.trio span{font-size:.85rem;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin:0 0 16px}
+.panel h2{font:800 30px/1 var(--display);text-transform:uppercase;margin:0}
+.panel h2 small{display:block;font:700 13px/1.4 var(--body);letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.panel p{margin:8px 0 0}
+svg{display:block;width:100%;height:auto;margin:10px 0 4px;border-radius:10px;background:var(--water2)}
+svg.sky{background:linear-gradient(#cfe6f3,#eef6f9)}
+@media (prefers-color-scheme:dark){svg.sky{background:linear-gradient(#18323f,#1d2f36)}.skyfill{fill:#18323f}}
+svg text{font:700 13px var(--body);fill:var(--ink)}
+.replay{font:700 14px var(--body);background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer}
+.key{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.95rem}
+/* ---- 1. Weathering: water in a crack freezes, expands, splits the rock in place ---- */
+.drop{opacity:0}
+.icew{opacity:0;transform-box:fill-box;transform-origin:50% 0%}
+.lh,.rh{transform-box:fill-box}
+.lh{transform-origin:0% 100%}.rh{transform-origin:100% 100%}
+.t1,.t2,.t3{opacity:0}
+.play .drop{animation:drop 1s ease-in forwards}
+.play .icew{animation:ice 1.4s .9s ease-out forwards}
+.play .lh{animation:splitL 1.2s 2.1s ease-out forwards}
+.play .rh{animation:splitR 1.2s 2.1s ease-out forwards}
+.play .t1{animation:fade .4s .2s forwards}.play .t2{animation:fade .4s 1.2s forwards}.play .t3{animation:fade .4s 3.1s forwards}
+@keyframes drop{0%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(58px)}100%{opacity:0;transform:translateY(64px)}}
+@keyframes ice{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1}100%{opacity:1;transform:scaleY(1) scaleX(1.6)}}
+@keyframes splitL{to{transform:translateX(-8px) rotate(-4deg)}}
+@keyframes splitR{to{transform:translateX(8px) rotate(4deg)}}
+@keyframes fade{to{opacity:1}}
+/* ---- 3. Deposition: grains slow down in the lake and drop, heavy first ---- */
+.g3{opacity:0}
+.play .g3{opacity:1}
+.fan{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.play .fan{animation:fan 1.5s 3.6s ease-out forwards}
+@keyframes fan{to{transform:scaleY(1)}}
+.t4,.t5{opacity:0}.play .t4{animation:fade .4s .3s forwards}.play .t5{animation:fade .4s 2.2s forwards}
+/* ---- 4. Glacier: the ice melts back and dumps everything mixed ---- */
+.glac{transform-box:fill-box;transform-origin:0% 100%}
+.play .glac{animation:retreat 3s .6s ease-in-out forwards}
+@keyframes retreat{to{transform:scaleX(.38)}}
+.till{opacity:0}.play .till{animation:fade .6s 3.2s forwards}
+.t6{opacity:0}.play .t6{animation:fade .4s 3.5s forwards}
+/* ---- checks ---- */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.q p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{flex:1 1 30%;min-width:96px;font:700 15px var(--body);padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.why{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.score{font-weight:700;color:var(--good)}
+h3{font:800 30px/1 var(--display);text-transform:uppercase;margin:26px 0 10px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">← Geo Review Base Camp</a>
+  <h1>Break, move, <span>drop</span></h1>
+  <p class="lede">Three words, always in this order. Ask yourself: is the rock <b>breaking</b>, <b>moving</b> or being <b>dropped</b>?</p>
+  <div class="trio">
+    <div><b>Break</b><span>Weathering</span></div>
+    <div><b>Move</b><span>Erosion</span></div>
+    <div><b>Drop</b><span>Deposition</span></div>
+  </div>
+
+  <section class="panel" id="p1">
+    <h2><small>1 · BREAK</small>Weathering</h2>
+    <svg class="sky" viewBox="0 0 360 200" role="img" aria-label="Water runs into a crack in a rock, freezes, expands and splits the rock. The two halves stay in the same place.">
+      <rect x="0" y="160" width="360" height="40" fill="var(--soil)"/>
+      <polygon class="lh" points="104,160 96,112 122,76 172,64 180,80 172,100 178,120 170,140 176,160" fill="var(--rock)" stroke="#6d675d" stroke-width="2"/>
+      <polygon class="rh" points="176,160 170,140 178,120 172,100 180,80 172,64 222,70 252,104 262,160" fill="var(--rock2)" stroke="#6d675d" stroke-width="2"/>
+      <polygon class="icew" points="168,64 182,64 175,128" fill="#dff4ff" stroke="var(--iceline)" stroke-width="2"/>
+      <circle class="drop" cx="176" cy="8" r="6" fill="var(--water)"/>
+      <text class="t1 lbl" x="196" y="40">Water seeps into a crack</text>
+      <text class="t2 lbl" x="196" y="58">It freezes and expands</text>
+      <text class="t3 lbl" x="20" y="186" fill="#fff" style="fill:#fff">The rock splits. It hasn't moved.</text>
+    </svg>
+    <button class="replay" data-p="p1">↻ Play again</button>
+    <p>Rock breaks down <b>where it sits</b>. Ice in cracks (frost wedging), tree roots and acid rain all do it.</p>
+    <p class="key">If the rock <b>stays put</b>, it's weathering.</p>
+  </section>
+
+  <section class="panel" id="p2">
+    <h2><small>2 · MOVE</small>Erosion</h2>
+    <svg class="sky" viewBox="0 0 360 200" role="img" aria-label="Broken pieces of rock are carried down a slope by a river.">
+      <polygon points="0,64 120,92 240,140 360,172 360,200 0,200" fill="var(--soil)"/>
+      <path id="riv" d="M8 66 C 110 86, 220 140, 352 170" fill="none" stroke="var(--water)" stroke-width="16" stroke-linecap="round"/>
+      <polygon points="0,64 10,40 30,36 44,58" fill="var(--rock)"/>
+      <g id="grains2">
+        <circle r="5" fill="var(--rock)"><animateMotion dur="4s" repeatCount="indefinite" path="M8 64 C 110 84, 220 138, 352 168"/></circle>
+        <circle r="3.5" fill="var(--sand)"><animateMotion dur="4s" begin="-1s" repeatCount="indefinite" path="M8 64 C 110 84, 220 138, 352 168"/></circle>
+        <circle r="4.5" fill="var(--rock2)"><animateMotion dur="4s" begin="-2s" repeatCount="indefinite" path="M8 64 C 110 84, 220 138, 352 168"/></circle>
+        <circle r="3" fill="var(--sand)"><animateMotion dur="4s" begin="-3s" repeatCount="indefinite" path="M8 64 C 110 84, 220 138, 352 168"/></circle>
+        <circle r="2.5" fill="var(--sand)"><animateMotion dur="4s" begin="-2.5s" repeatCount="indefinite" path="M8 64 C 110 84, 220 138, 352 168"/></circle>
+      </g>
+      <text class="lbl" x="60" y="28">Broken pieces</text>
+      <text class="lbl" x="170" y="96">get carried away</text>
+      <text x="200" y="190" style="fill:#fff">by water, ice or wind</text>
+    </svg>
+    <p>The pieces get <b>carried away</b> by water, ice or wind. A river carrying sand, waves moving sand along a beach, wind blowing soil off a field: all erosion.</p>
+    <p class="key">If the pieces are <b>on the move</b>, it's erosion.</p>
+  </section>
+
+  <section class="panel" id="p3">
+    <h2><small>3 · DROP</small>Deposition</h2>
+    <svg viewBox="0 0 360 200" role="img" aria-label="A fast river flows into a calm lake. The water slows down and drops its load: big pieces first near the mouth, fine sand farther out, building a fan.">
+      <rect x="0" y="0" width="360" height="200" fill="#cfe6f3" class="skyfill"/>
+      <polygon points="0,30 0,200 360,200 360,176 120,176 116,96 70,72" fill="var(--soil)"/>
+      <path d="M0 52 C 50 56, 90 72, 124 98" fill="none" stroke="var(--water)" stroke-width="18" stroke-linecap="round"/>
+      <rect x="118" y="96" width="242" height="80" fill="var(--water)" opacity=".55"/>
+      <path class="fan" d="M120 176 C 150 150, 200 150, 230 166 C 260 174, 300 174, 340 176 Z" fill="var(--sand)" opacity=".9"/>
+      <g class="g3">
+        <circle r="6" fill="var(--rock)"><animateMotion begin="indefinite" dur="1.6s" fill="freeze" path="M4 50 C 60 56, 96 76, 124 100 L 140 168"/></circle>
+        <circle r="5.5" fill="var(--rock)"><animateMotion begin="indefinite" dur="1.8s" fill="freeze" path="M4 50 C 60 56, 96 76, 124 100 L 158 168"/></circle>
+        <circle r="4" fill="var(--rock2)"><animateMotion begin="indefinite" dur="2.3s" fill="freeze" path="M4 50 C 60 56, 96 76, 124 100 L 192 170"/></circle>
+        <circle r="3.5" fill="var(--rock2)"><animateMotion begin="indefinite" dur="2.6s" fill="freeze" path="M4 50 C 60 56, 96 76, 124 100 L 214 171"/></circle>
+        <circle r="2.2" fill="var(--sand)" stroke="#a88a40" stroke-width=".6"><animateMotion begin="indefinite" dur="3.3s" fill="freeze" path="M4 50 C 60 56, 96 76, 124 100 L 262 173"/></circle>
+        <circle r="2" fill="var(--sand)" stroke="#a88a40" stroke-width=".6"><animateMotion begin="indefinite" dur="3.6s" fill="freeze" path="M4 50 C 60 56, 96 76, 124 100 L 296 174"/></circle>
+        <circle r="1.8" fill="var(--sand)" stroke="#a88a40" stroke-width=".6"><animateMotion begin="indefinite" dur="3.9s" fill="freeze" path="M4 50 C 60 56, 96 76, 124 100 L 328 174"/></circle>
+      </g>
+      <text class="t4 lbl" x="8" y="22">Fast river: it can carry</text>
+      <text class="t5 lbl" x="168" y="120" style="fill:#fff">Slows in the lake: drops</text>
+      <text class="t5" x="128" y="194" style="fill:#fff">big first</text>
+      <text class="t5" x="270" y="194" style="fill:#fff">fine last</text>
+    </svg>
+    <button class="replay" data-p="p3">↻ Play again</button>
+    <p>When water, ice or wind <b>slows down</b>, it drops what it was carrying. Water sorts it: heavy pieces drop first, fine sand last. A fan of sand where a stream meets a lake is deposition.</p>
+    <p class="key">If the pieces are <b>landing</b> somewhere new, it's deposition.</p>
+  </section>
+
+  <section class="panel" id="p4">
+    <h2><small>ICE IS DIFFERENT</small>Glaciers don't sort</h2>
+    <svg class="sky" viewBox="0 0 360 200" role="img" aria-label="A glacier melts back and leaves a ridge of big boulders, sand and clay all mixed together.">
+      <rect x="0" y="160" width="360" height="40" fill="var(--soil)"/>
+      <g class="till">
+        <path d="M206 160 C 214 136, 250 132, 262 160 Z" fill="var(--soil2)"/>
+      </g>
+      <g>
+        <circle cx="218" cy="150" r="9" fill="var(--rock)"/><circle cx="236" cy="153" r="5" fill="var(--rock2)"/>
+        <circle cx="248" cy="156" r="3" fill="var(--sand)"/><circle cx="228" cy="140" r="4" fill="var(--rock2)"/>
+        <circle cx="244" cy="146" r="7" fill="var(--rock)"/><circle cx="212" cy="157" r="2.5" fill="var(--sand)"/>
+        <circle cx="254" cy="158" r="2" fill="var(--sand)"/><circle cx="234" cy="131" r="3" fill="var(--sand)"/>
+      </g>
+      <polygon class="glac" points="0,40 150,62 236,96 262,160 0,160" fill="var(--ice)" stroke="var(--iceline)" stroke-width="2" opacity=".93"/>
+      <text class="lbl" x="12" y="30">Glacier</text>
+      <text class="t6 lbl" x="150" y="100">Ice melts back…</text>
+      <text class="t6 lbl" x="150" y="118">…and dumps it all mixed</text>
+      <text class="t6" x="196" y="188" style="fill:#fff">Moraine (till)</text>
+    </svg>
+    <button class="replay" data-p="p4">↻ Play again</button>
+    <p>Ice pushes material like a snowplow, so it drops everything <b>unsorted</b>: boulders, sand and clay all mixed, with no layers. That mix is <b>till</b>. A ridge of till at a glacier's edge is a <b>moraine</b>.</p>
+    <p class="key">Mixed sizes, no layers? <b>A glacier</b> left it. Sorted layers? <b>Water</b> did.</p>
+  </section>
+
+  <h3>Which is it?</h3>
+  <div id="checks"></div>
+  <p class="score" id="score"></p>
+</div>
+<script>
+"use strict";
+/* Play a diagram when it scrolls into view; Play again restarts its CSS and SMIL animations. */
+function play(p){
+  p.classList.remove("play");void p.getBoundingClientRect();p.classList.add("play");
+  p.querySelectorAll('animateMotion[begin="indefinite"]').forEach(a=>{try{a.beginElement()}catch(e){}});
+}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce)document.querySelectorAll("#grains2 animateMotion").forEach(a=>a.remove());
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target)}}),{threshold:.5});
+["p1","p3","p4"].forEach(id=>io.observe(document.getElementById(id)));
+document.querySelectorAll(".replay").forEach(b=>b.onclick=()=>play(document.getElementById(b.dataset.p)));
+
+/* Quick checks (from the questions he missed). Nothing is saved. */
+const W="Weathering",E="Erosion",D="Deposition";
+const QS=[
+ ["A fast stream enters a calm lake, slows down and leaves a fan of sand.",[W,E,D],D,"The water slowed down and dropped its sand. Landing = deposition."],
+ ["Waves pick up sand and carry it along the beach.",[W,E,D],E,"The sand is on the move. Moving = erosion."],
+ ["A tree's roots grow into a crack and split a rock that stays where it is.",[W,E,D],W,"The rock broke but didn't move. Breaking in place = weathering."],
+ ["A road cut shows big boulders, sand and clay all mixed, with no layers. What left it?",["A river","A glacier","The wind"],"A glacier","Ice doesn't sort. Mixed sizes with no layers is glacial till."],
+ ["Wind slows behind a hill and drops its sand.",[W,E,D],D,"Wind slowed and dropped its load. That's deposition."],
+ ["Acid rain slowly eats away a statue that stays where it is.",[W,E,D],W,"Breaking down where it sits = weathering."]
+];
+let right=0,done=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("checks").innerHTML=QS.map(([q,opts],i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q)}</p><div class="opts">${opts.map(o=>`<button>${esc(o)}</button>`).join("")}</div></div>`).join("");
+document.querySelectorAll(".q").forEach(box=>{const [, ,ans,why]=QS[box.dataset.i];
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;done++;
+    const ok=b.textContent===ans;if(ok)right++;b.classList.add(ok?"right":"wrong");
+    if(!ok)[...box.querySelectorAll("button")].find(x=>x.textContent===ans).classList.add("right");
+    box.insertAdjacentHTML("beforeend",`<p class="why">${ok?"Yes. ":"Not quite. "}${esc(why)}</p>`);
+    if(done===QS.length)document.getElementById("score").textContent=`${right} of ${QS.length} right.`+(right===QS.length?" Break, move, drop: got it.":" Scroll up and watch the one you missed again.")})});
+</script>
+</body>
+</html>
