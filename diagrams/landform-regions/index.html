@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Canada's landform regions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Landform regions: a simplified map (tap a region), mountain ages (old = worn down), the Continental Divide, then quick checks.
+   Same look and behaviour as diagrams/seasons/. Wording follows Swipe ex2 ("The seven regions and what they hold") and rm. */
+:root{--bg:#E8EFEC;--surface:#F8FBFA;--ink:#10312C;--muted:#4F6C65;--line:#C5D4CF;--accent:#D9581A;--accent-soft:#F6DDCF;
+  --good:#1B7F53;--good-soft:#D6EEE2;--bad:#B8342F;--bad-soft:#F5DAD8;--space:#14213a;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1A18;--surface:#132623;--ink:#E2EEEA;--muted:#93AEA6;--line:#274340;--accent:#FF8748;--accent-soft:#3A2418;
+  --good:#53C893;--good-soft:#163A2B;--bad:#FF7B73;--bad-soft:#3D1D1C;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);
+  padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:620px;margin:0 auto}
+a.back{color:var(--accent);font-weight:700;text-decoration:none}
+h1{font:800 clamp(40px,11vw,56px)/.95 var(--display);text-transform:uppercase;margin:14px 0 8px}
+h1 span{color:var(--accent)}
+.lede{margin:0 0 14px;font-size:1.1rem}
+.big{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:1.1rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin:0 0 16px}
+.panel h2{font:800 30px/1 var(--display);text-transform:uppercase;margin:0}
+.panel h2 small{display:block;font:700 13px/1.4 var(--body);letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.panel p{margin:8px 0 0}
+svg{display:block;width:100%;height:auto;margin:10px 0 6px;border-radius:10px;background:var(--space)}
+svg text{font:700 12px var(--body);fill:#e8eef5}
+#map .r{stroke:#14213a;stroke-width:1.5;cursor:pointer;transition:opacity .3s}
+#map.pick .r{opacity:.3}
+#map.pick .r.on{opacity:1;stroke:#fff;stroke-width:2.5}
+.regs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+.regs button{font:700 13px/1.2 var(--body);padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;display:flex;gap:6px;align-items:center}
+.regs button i{flex:none;width:12px;height:12px;border-radius:3px}
+.regs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.cap{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;min-height:110px}
+.cap b{color:var(--accent)}
+.cap ul{margin:4px 0 0;padding-left:20px}
+.key{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.95rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.q p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{flex:1 1 45%;font:700 15px var(--body);padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.why{margin:8px 0 0;font-size:.95rem;color:var(--muted);font-weight:400!important}
+.score{font-weight:700;color:var(--good)}
+h3{font:800 30px/1 var(--display);text-transform:uppercase;margin:26px 0 10px}
+.wear{animation:wear 6s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes wear{0%{transform:scaleY(1.7)}70%,100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.wear{animation:none}#map .r{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">← Geo Review Base Camp</a>
+  <h1>Canada's <span>landform regions</span></h1>
+  <p class="lede">Seven regions. Know where each one is, how old it is, and what it holds.</p>
+  <p class="big">Memory trick, west to east-ish: <b>C</b>an <b>C</b>ool <b>I</b>guanas <b>H</b>ave <b>A</b>rctic <b>G</b>reen <b>A</b>pples? Canadian Shield, Cordillera, Interior Plains, Hudson Bay Lowland, Arctic Lands, Great Lakes–St. Lawrence, Appalachian.</p>
+
+  <section class="panel">
+    <h2><small>1 · TAP A REGION</small>The map</h2>
+    <svg id="map" viewBox="0 0 360 260" role="img" aria-labelledby="mapdesc">
+      <desc id="mapdesc">A simplified map of Canada's seven landform regions. Tap a region or a button below to read about it.</desc>
+      <!-- Simplified shapes, not to scale. Drawn back to front. -->
+      <polygon class="r" data-r="shield" fill="#c0504d" points="128,72 190,84 262,92 302,122 306,188 284,206 246,214 226,232 196,226 152,236 150,132"/>
+      <polygon class="r" data-r="cord" fill="#8e6bb8" points="30,72 72,62 96,122 102,236 56,236 20,150"/>
+      <polygon class="r" data-r="plains" fill="#e0b442" points="72,62 128,72 150,132 152,236 102,236 96,122"/>
+      <polygon class="r" data-r="arctic" fill="#9ec9e2" points="128,42 172,32 186,62 140,66"/>
+      <polygon class="r" data-r="arctic" fill="#9ec9e2" points="192,44 232,42 236,76 198,78"/>
+      <polygon class="r" data-r="arctic" fill="#9ec9e2" points="244,52 284,58 290,86 252,84"/>
+      <polygon class="r" data-r="arctic" fill="#4f86b0" points="198,8 252,10 258,32 206,36"/>
+      <ellipse cx="214" cy="146" rx="30" ry="34" fill="#14213a"/>
+      <text x="214" y="146" text-anchor="middle" style="font-size:9px;fill:#8aa0c8">Hudson</text><text x="214" y="157" text-anchor="middle" style="font-size:9px;fill:#8aa0c8">Bay</text>
+      <polygon class="r" data-r="hbl" fill="#5aa65a" points="184,166 200,180 228,182 246,172 248,192 226,204 196,202 178,186"/>
+      <polygon class="r" data-r="glsl" fill="#2e8b7a" points="226,240 252,224 288,206 300,214 266,236 240,250"/>
+      <polygon class="r" data-r="app" fill="#d98a4e" points="300,198 318,190 340,202 336,228 312,234 298,216"/>
+      <polygon class="r" data-r="app" fill="#d98a4e" points="328,148 350,152 348,174 330,176"/>
+      <text x="6" y="252" style="font-size:10px;fill:#8aa0c8">Simplified, not to scale</text>
+      <text x="6" y="14" style="font-size:10px;fill:#8aa0c8">W ← → E</text>
+    </svg>
+    <div class="regs" id="regs"></div>
+    <div class="cap" id="cap">Tap a region.</div>
+  </section>
+
+  <section class="panel">
+    <h2><small>2 · HOW OLD?</small>Old mountains are worn down</h2>
+    <svg viewBox="0 0 360 170" role="img" aria-label="Three mountain ranges side by side. The Cordillera is tall and jagged because it's youngest. The Innuitian Mountains are second youngest. The Appalachians are low and rounded because they are oldest and most worn down.">
+      <rect x="0" y="130" width="360" height="40" fill="#3f6b3f"/>
+      <polygon points="10,130 40,40 58,80 78,22 100,70 116,130" fill="#8e6bb8"/>
+      <polygon points="128,130 160,70 180,92 200,58 236,130" fill="#4f86b0"/>
+      <path class="wear" d="M248 130 Q270 96 290 108 Q310 90 352 130 Z" fill="#d98a4e"/>
+      <text x="63" y="148" text-anchor="middle">Cordillera</text><text x="63" y="162" text-anchor="middle">youngest</text>
+      <text x="182" y="148" text-anchor="middle">Innuitian</text><text x="182" y="162" text-anchor="middle">2nd youngest</text>
+      <text x="300" y="148" text-anchor="middle">Appalachian</text><text x="300" y="162" text-anchor="middle">old, worn down</text>
+    </svg>
+    <p>Mountains start <b>tall and jagged</b>. Over hundreds of millions of years, weathering and erosion <b>wear them down</b> until they're low and rounded.</p>
+    <p class="key">Tall and jagged = <b>young</b> (Cordillera, the Rockies). Low and rounded = <b>old</b> (Appalachians, Gros Morne). The <b>Canadian Shield</b> is the oldest rock of all, worn almost flat.</p>
+  </section>
+
+  <section class="panel">
+    <h2><small>3 · WHICH WAY DOES WATER GO?</small>The Continental Divide</h2>
+    <svg viewBox="0 0 360 170" role="img" aria-label="Rain falls on the highest Rocky Mountain peaks. Water on the west side runs to the Pacific Ocean. Water on the east side runs east toward Hudson Bay, the Arctic and the Atlantic.">
+      <rect x="0" y="140" width="40" height="30" fill="#2a5d9c"/><rect x="320" y="140" width="40" height="30" fill="#2a5d9c"/>
+      <path id="ridge" d="M0 140 L60 132 L120 100 L180 34 L240 100 L300 132 L360 140 L360 170 L0 170 Z" fill="#6d5a8a"/>
+      <line x1="180" y1="14" x2="180" y2="150" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="180" y="12" text-anchor="middle">Continental Divide</text>
+      <text x="22" y="164" text-anchor="middle" style="font-size:10px">Pacific</text>
+      <text x="338" y="164" text-anchor="middle" style="font-size:10px">East</text>
+      <path id="west" d="M176 36 L120 98 L60 130 L18 140" fill="none"/>
+      <path id="east" d="M184 36 L240 98 L300 130 L342 140" fill="none"/>
+      <circle r="4" fill="#8fd0ff"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#west"/></animateMotion></circle>
+      <circle r="4" fill="#8fd0ff"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#west"/></animateMotion></circle>
+      <circle r="4" fill="#8fd0ff"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#east"/></animateMotion></circle>
+      <circle r="4" fill="#8fd0ff"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#east"/></animateMotion></circle>
+      <text x="70" y="70" text-anchor="middle">← flows west</text><text x="290" y="70" text-anchor="middle">flows east →</text>
+    </svg>
+    <p>The <b>Continental Divide</b> is the line of <b>high Rocky Mountain peaks</b> in the Cordillera. Rain that lands on the west side flows to the <b>Pacific</b>. Rain on the east side flows east, toward Hudson Bay, the Arctic or the Atlantic.</p>
+    <p class="key">It's not a border or a time zone: it's the <b>high peaks that decide which way water flows</b>.</p>
+  </section>
+
+  <h3>Check yourself</h3>
+  <div id="checks"></div>
+  <p class="score" id="score"></p>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const REG={
+ shield:["Canadian Shield","#c0504d","<b>Canadian Shield</b><ul><li><b>Oldest</b> rock (granite, gneiss), worn almost flat</li><li>Bare rock, thin soil, thousands of <b>lakes</b> (glaciers scraped it)</li><li><b>Minerals</b>: nickel, uranium, gold, copper, zinc (Sudbury)</li></ul>"],
+ cord:["Cordillera","#8e6bb8","<b>Cordillera</b> (BC and Yukon)<ul><li><b>Youngest</b>, tallest, most jagged mountains: the Rockies</li><li>The <b>Continental Divide</b> runs along its high peaks</li><li>Forests, minerals, hydro power</li></ul>"],
+ plains:["Interior Plains","#e0b442","<b>Interior Plains</b> (the Prairies)<ul><li>Flat land made of <b>sedimentary</b> rock</li><li><b>Potash, coal, oil</b> and gas; lots of farming</li><li>Sloughs: small ponds left by glaciers</li></ul>"],
+ hbl:["Hudson Bay Lowland","#5aa65a","<b>Hudson Bay Lowland</b><ul><li>Flat, wet, <b>swampy</b> plain</li><li>Sits in a <b>dip on the Shield</b> around Hudson Bay</li><li>Glaciers retreated and left sediment in the dip</li></ul>"],
+ arctic:["Arctic Lands","#9ec9e2","<b>Arctic Lands</b> (the northern islands)<ul><li>The <b>Innuitian Mountains</b> in the far north are Canada's <b>second-youngest</b> mountains (darker blue)</li><li>Nunataks (peaks poking through ice) and pingos</li></ul>"],
+ glsl:["Great Lakes–St. Lawrence","#2e8b7a","<b>Great Lakes–St. Lawrence Lowlands</b><ul><li><b>Most people</b> and the <b>best farmland</b> in Canada</li><li>Flat, fertile land shaped by glaciers</li><li>The Niagara Escarpment</li></ul>"],
+ app:["Appalachian Uplands","#d98a4e","<b>Appalachian Uplands</b> (Maritimes, Newfoundland, Quebec)<ul><li><b>Old</b>, rounded, <b>worn-down</b> mountains</li><li>Gros Morne National Park</li></ul>"]
+};
+$("regs").innerHTML=Object.entries(REG).map(([k,[n,c]])=>`<button data-r="${k}"><i style="background:${c}"></i>${n}</button>`).join("");
+function pick(r){
+  $("map").classList.add("pick");
+  document.querySelectorAll("#map .r").forEach(p=>p.classList.toggle("on",p.dataset.r===r));
+  document.querySelectorAll("#regs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===r));
+  $("cap").innerHTML=REG[r][2];
+}
+document.querySelectorAll("#map .r,#regs button").forEach(el=>el.addEventListener("click",()=>pick(el.dataset.r)));
+
+/* Quick checks (the mountain and divide ones match what he missed in Swipe ex2 on Dec 12). Nothing is sent. */
+const QS=[
+ ["Old, rounded, worn-down mountains in Newfoundland and the Maritimes are the…",["Appalachian Uplands","Cordillera","Innuitian Mountains","Canadian Shield"],0,"Old mountains have been worn down the longest. Gros Morne is here."],
+ ["Which list goes from youngest mountains to oldest?",["Cordillera, Innuitian, Appalachian","Appalachian, Innuitian, Cordillera","Innuitian, Cordillera, Appalachian","Cordillera, Appalachian, Innuitian"],0,"Youngest = tallest and most jagged (the Rockies). Innuitian is second. Appalachian is old and worn down."],
+ ["The Innuitian Mountains are in the…",["Arctic Lands","Cordillera","Appalachian Uplands","Interior Plains"],0,"The far northern Arctic islands."],
+ ["The Continental Divide is…",["High Rocky Mountain peaks that decide if water flows west or east","The border with the U.S.","The line between two time zones","The edge of the Canadian Shield"],0,"Rain on the west side goes to the Pacific; on the east side it flows east."],
+ ["A Saskatchewan mine digs potash. Which region?",["Interior Plains","Canadian Shield","Appalachian Uplands","Hudson Bay Lowland"],0,"Potash, coal and oil come from the Plains' sedimentary rock."],
+ ["Flat, wet, swampy land sitting in a dip on the Shield is the…",["Hudson Bay Lowland","Great Lakes–St. Lawrence Lowlands","Interior Plains","Arctic Lands"],0,"Around Hudson Bay. The Great Lakes–St. Lawrence Lowlands are the farmland with the most people."]
+];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let right=0,done=0;
+$("checks").innerHTML=QS.map(([q,opts],i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q)}</p><div class="opts">${shuffle(opts).map(o=>`<button>${esc(o)}</button>`).join("")}</div></div>`).join("");
+document.querySelectorAll(".q").forEach(box=>{const [,opts,ai,why]=QS[box.dataset.i],ans=opts[ai];
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;done++;
+    const ok=b.textContent===ans;if(ok)right++;b.classList.add(ok?"right":"wrong");
+    if(!ok)[...box.querySelectorAll("button")].find(x=>x.textContent===ans).classList.add("right");
+    box.insertAdjacentHTML("beforeend",`<p class="why">${ok?"Yes. ":"Not quite. "}${esc(why)}</p>`);
+    if(done===QS.length)markDone();
+    if(done===QS.length)$("score").textContent=`${right} of ${QS.length} right.`+(right===QS.length?" Landform regions: got it.":" Tap that region on the map again and re-read it.")})});
+/* Today's list: ticks this explainer off once every check is answered (this device only; not in parent mode).
+   Opened from the list, the back link returns there. */
+function markDone(){try{if(localStorage.getItem("parent.key")||Number(localStorage.getItem("geoParent.until")||0)>Date.now())return;
+  const d=JSON.parse(localStorage.getItem("diagrams.v1")||"{}");d["landform-regions/"]=Date.now();localStorage.setItem("diagrams.v1",JSON.stringify(d))}catch(e){}}
+try{if(sessionStorage.getItem("fromToday")){const b=document.querySelector("a.back");b.href="/geography-games/today/";b.textContent="← Back to Today's Geography"}}catch(e){}
+</script>
+</body>
+</html>
