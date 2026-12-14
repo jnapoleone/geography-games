@@ -49,6 +49,7 @@ svg text{font:700 12px var(--body);fill:#e8eef5}
 .opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .why{margin:8px 0 0;font-size:.95rem;color:var(--muted);font-weight:400!important}
+.muted{color:var(--muted)}
 .score{font-weight:700;color:var(--good)}
 details.unit{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}
 details.unit summary{list-style:none;cursor:pointer;padding:14px 16px;font:800 26px/1.05 var(--display);text-transform:uppercase}
@@ -70,20 +71,85 @@ h3{font:800 30px/1 var(--display);text-transform:uppercase;margin:26px 0 10px}
 <div class="wrap">
   <a class="back" href="../../">← Geo Review Base Camp</a>
   <h1>Exam <span>morning</span></h1>
-  <p class="lede">The whole course on one page. Read the five at the top, open each unit for a quick look, then answer 5 questions. About 10 minutes.</p>
+  <p class="lede">The whole course on one page. Look at the five pictures, open each unit for a quick look, then answer 5 questions. About 10 minutes.</p>
+
+  <h3 style="margin-top:6px">Your five watch-outs</h3>
+  <p class="muted" style="margin:-4px 0 12px">The ones you missed most this weekend. Look at each picture.</p>
 
   <section class="panel">
-    <h2><small>READ THESE FIRST</small>Your five watch-outs</h2>
-    <ul>
-      <li><b>Climate type.</b> Range <b>under 25 °C</b> and <b>over 1000 mm</b> = <b>maritime</b>. Range <b>over 25 °C</b> and <b>under 1000 mm</b> = <b>continental</b>. <b>One of each = modified.</b></li>
-      <li><b>Growing season is in days</b>: add the days in every month at <b>6 °C or warmer</b>. Snow: months at <b>0 °C or colder</b>, add the precipitation, × 10.</li>
-      <li><b>Date Line</b>: fly <b>west</b> across it, the date goes <b>forward</b> a day. East, back a day.</li>
-      <li><b>Soil horizon C</b> = broken-down parent rock, just above bedrock (R). Order: O A E B C R (Old Apes Eat Bananas, Coconuts, Raisins).</li>
-      <li><b>Latitude first</b>, then longitude: 43.6° N, 79.4° W.</li>
-    </ul>
+    <h2><small>1 · CLIMATE TYPE</small>Both rules have to pass</h2>
+    <svg viewBox="0 0 360 150" role="img" aria-label="A 2 by 2 grid. Range under 25 and over 1000 millimetres is maritime. Range over 25 and under 1000 millimetres is continental. One of each is modified.">
+      <text x="160" y="20" text-anchor="middle" style="font-size:11px">over 1000 mm</text><text x="282" y="20" text-anchor="middle" style="font-size:11px">under 1000 mm</text>
+      <text x="8" y="62" style="font-size:11px">range</text><text x="8" y="76" style="font-size:11px">under 25°</text>
+      <text x="8" y="118" style="font-size:11px">range</text><text x="8" y="132" style="font-size:11px">over 25°</text>
+      <rect x="100" y="30" width="120" height="52" rx="8" fill="#3d7fc4"/><text x="160" y="61" text-anchor="middle" style="font-size:15px">MARITIME</text>
+      <rect x="224" y="30" width="120" height="52" rx="8" fill="#7a5aa6"/><text x="284" y="61" text-anchor="middle" style="font-size:15px">modified</text>
+      <rect x="100" y="86" width="120" height="52" rx="8" fill="#7a5aa6"/><text x="160" y="117" text-anchor="middle" style="font-size:15px">modified</text>
+      <rect x="224" y="86" width="120" height="52" rx="8" fill="#c8682f"/><text x="284" y="117" text-anchor="middle" style="font-size:15px">CONTINENTAL</text>
+    </svg>
+    <p>Small range + lots of rain = <b>maritime</b> (ocean). Big range + dry = <b>continental</b> (inland). <b>One of each = modified.</b></p>
+  </section>
+
+  <section class="panel">
+    <h2><small>2 · CLIMATE GRAPH</small>Green for growing, blue for snow</h2>
+    <svg viewBox="0 0 360 120" role="img" aria-label="Twelve months of temperatures. April to October are 6 degrees or warmer, coloured green. January, February, March and December are 0 or colder, coloured blue. November at 1 degree is grey.">
+      <text x="180" y="20" text-anchor="middle" style="font-size:12px">monthly temperature (°C)</text>
+      <rect x="18" y="34" width="24" height="34" rx="4" fill="#3d7fc4"/><text x="30" y="56" text-anchor="middle" style="font-size:11px">-10°</text><text x="30" y="82" text-anchor="middle" style="font-size:10px">J</text><rect x="45" y="34" width="24" height="34" rx="4" fill="#3d7fc4"/><text x="57" y="56" text-anchor="middle" style="font-size:11px">-8°</text><text x="57" y="82" text-anchor="middle" style="font-size:10px">F</text><rect x="72" y="34" width="24" height="34" rx="4" fill="#3d7fc4"/><text x="84" y="56" text-anchor="middle" style="font-size:11px">-2°</text><text x="84" y="82" text-anchor="middle" style="font-size:10px">M</text><rect x="99" y="34" width="24" height="34" rx="4" fill="#3f9a5a"/><text x="111" y="56" text-anchor="middle" style="font-size:11px">6°</text><text x="111" y="82" text-anchor="middle" style="font-size:10px">A</text><rect x="126" y="34" width="24" height="34" rx="4" fill="#3f9a5a"/><text x="138" y="56" text-anchor="middle" style="font-size:11px">13°</text><text x="138" y="82" text-anchor="middle" style="font-size:10px">M</text><rect x="153" y="34" width="24" height="34" rx="4" fill="#3f9a5a"/><text x="165" y="56" text-anchor="middle" style="font-size:11px">18°</text><text x="165" y="82" text-anchor="middle" style="font-size:10px">J</text><rect x="180" y="34" width="24" height="34" rx="4" fill="#3f9a5a"/><text x="192" y="56" text-anchor="middle" style="font-size:11px">21°</text><text x="192" y="82" text-anchor="middle" style="font-size:10px">J</text><rect x="207" y="34" width="24" height="34" rx="4" fill="#3f9a5a"/><text x="219" y="56" text-anchor="middle" style="font-size:11px">20°</text><text x="219" y="82" text-anchor="middle" style="font-size:10px">A</text><rect x="234" y="34" width="24" height="34" rx="4" fill="#3f9a5a"/><text x="246" y="56" text-anchor="middle" style="font-size:11px">15°</text><text x="246" y="82" text-anchor="middle" style="font-size:10px">S</text><rect x="261" y="34" width="24" height="34" rx="4" fill="#3f9a5a"/><text x="273" y="56" text-anchor="middle" style="font-size:11px">8°</text><text x="273" y="82" text-anchor="middle" style="font-size:10px">O</text><rect x="288" y="34" width="24" height="34" rx="4" fill="#5b6577"/><text x="300" y="56" text-anchor="middle" style="font-size:11px">1°</text><text x="300" y="82" text-anchor="middle" style="font-size:10px">N</text><rect x="315" y="34" width="24" height="34" rx="4" fill="#3d7fc4"/><text x="327" y="56" text-anchor="middle" style="font-size:11px">-6°</text><text x="327" y="82" text-anchor="middle" style="font-size:10px">D</text>
+      <rect x="18" y="96" width="12" height="12" rx="2" fill="#3f9a5a"/><text x="34" y="106" style="font-size:11px">6° or warmer: count its DAYS</text>
+      <rect x="210" y="96" width="12" height="12" rx="2" fill="#3d7fc4"/><text x="226" y="106" style="font-size:11px">0° or colder: snow</text>
+    </svg>
+    <p>Growing season = add the <b>days</b> of the green months: Apr to Oct = 30+31+30+31+31+30+31 = <b>214 days</b>. Snow = add the blue months' precipitation, <b>× 10</b>. Grey (1°) counts for neither.</p>
+  </section>
+
+  <section class="panel">
+    <h2><small>3 · DATE LINE</small>West = forward a day</h2>
+    <svg viewBox="0 0 360 110" role="img" aria-label="The Date Line. The west side, Asia, is already Tuesday. The east side, the Americas, is Monday. Flying west across it, the date goes forward a day.">
+      <rect x="0" y="0" width="180" height="110" fill="#1e3a5f"/><rect x="180" y="0" width="180" height="110" fill="#16294a"/>
+      <line x1="180" y1="0" x2="180" y2="110" stroke="#F7B733" stroke-width="3" stroke-dasharray="7 5"/>
+      <text x="90" y="24" text-anchor="middle" style="font-size:11px">west side (Asia)</text><text x="90" y="48" text-anchor="middle" style="font-size:20px;fill:#ffd27a">TUESDAY</text>
+      <text x="270" y="24" text-anchor="middle" style="font-size:11px">east side (Americas)</text><text x="270" y="48" text-anchor="middle" style="font-size:20px;fill:#9ec9e2">MONDAY</text>
+      <line x1="300" y1="80" x2="66" y2="80" stroke="#fff" stroke-width="3"/><polygon points="60,80 74,72 74,88" fill="#fff"/>
+      <text x="90" y="102" text-anchor="middle" style="font-size:12px">fly west: +1 day</text>
+    </svg>
+    <p>The west side gets each new day <b>first</b>. Fly <b>west</b> across it: <b>forward</b> a day. Fly east: back a day.</p>
+  </section>
+
+  <section class="panel">
+    <h2><small>4 · SOIL</small>Layers, top to bottom</h2>
+    <svg viewBox="0 0 360 176" role="img" aria-label="Soil layers from top to bottom: O organic, A topsoil, E leached, B subsoil, C broken-down parent rock, R bedrock. C is highlighted.">
+      <rect x="20" y="8" width="150" height="14" fill="#3b2a1a"/><rect x="20" y="22" width="150" height="28" fill="#5a3d22"/><rect x="20" y="50" width="150" height="22" fill="#c7b08a"/>
+      <rect x="20" y="72" width="150" height="30" fill="#8a4f2a"/><rect x="20" y="102" width="150" height="34" fill="#a8946e"/>
+      <circle cx="50" cy="118" r="7" fill="#7d7468"/><circle cx="92" cy="124" r="9" fill="#7d7468"/><circle cx="140" cy="114" r="6" fill="#7d7468"/>
+      <rect x="20" y="136" width="150" height="32" fill="#6f7680"/>
+      <rect x="18" y="100" width="154" height="38" fill="none" stroke="#F7B733" stroke-width="3"/>
+      <text x="182" y="20" style="font-size:12px">O  organic</text><text x="182" y="40" style="font-size:12px">A  topsoil</text><text x="182" y="65" style="font-size:12px">E  leached (minerals exit)</text>
+      <text x="182" y="92" style="font-size:12px">B  subsoil (minerals build up)</text><text x="182" y="124" style="font-size:13px;fill:#F7B733">C  broken-down parent rock</text><text x="182" y="156" style="font-size:12px">R  bedrock</text>
+    </svg>
+    <p><b>Old Apes Eat Bananas, Coconuts, Raisins.</b> C is the chunky broken rock sitting right on the bedrock.</p>
+  </section>
+
+  <section class="panel">
+    <h2><small>5 · COORDINATES</small>Latitude first</h2>
+    <svg viewBox="0 0 360 150" role="img" aria-label="A globe. Latitude lines run side to side like ladder rungs and measure north or south. Longitude lines run pole to pole and measure east or west. Write latitude first.">
+      <circle cx="80" cy="75" r="62" fill="#3d8fd1"/>
+      <g fill="none" stroke="#F7B733" stroke-width="2"><line x1="18" y1="75" x2="142" y2="75"/><line x1="26" y1="45" x2="134" y2="45"/><line x1="26" y1="105" x2="134" y2="105"/><line x1="44" y1="22" x2="116" y2="22"/><line x1="44" y1="128" x2="116" y2="128"/></g>
+      <g fill="none" stroke="#e8eef5" stroke-width="1.5"><line x1="80" y1="13" x2="80" y2="137"/><ellipse cx="80" cy="75" rx="30" ry="62"/></g>
+      <text x="160" y="40" style="font-size:13px;fill:#F7B733">Latitude: side to side</text><text x="160" y="56" style="font-size:12px">like ladder rungs: N or S</text>
+      <text x="160" y="84" style="font-size:13px">Longitude: pole to pole</text><text x="160" y="100" style="font-size:12px">E or W of Greenwich</text>
+      <text x="160" y="132" style="font-size:13px;fill:#F7B733">43.6° N, 79.4° W</text>
+    </svg>
+    <p>Always <b>latitude first</b> (N/S), then longitude (E/W).</p>
   </section>
 
   <details class="unit"><summary><small>UNIT 1 · about 3 min</small>Maps, the globe, plates</summary><div class="in">
+    <svg viewBox="0 0 360 96" role="img" aria-label="Three plate boundaries. Divergent: arrows pointing apart. Convergent: arrows pointing together. Transform: arrows sliding past each other.">
+      <text x="60" y="18" text-anchor="middle" style="font-size:12px">DIVERGENT</text><text x="180" y="18" text-anchor="middle" style="font-size:12px">CONVERGENT</text><text x="300" y="18" text-anchor="middle" style="font-size:12px">TRANSFORM</text>
+      <g fill="#F7B733"><polygon points="20,50 38,40 38,60"/><rect x="38" y="46" width="14" height="8"/><polygon points="100,50 82,40 82,60"/><rect x="68" y="46" width="14" height="8"/>
+      <polygon points="172,50 154,40 154,60"/><rect x="140" y="46" width="14" height="8"/><polygon points="188,50 206,40 206,60"/><rect x="206" y="46" width="14" height="8"/>
+      <polygon points="268,40 286,30 286,50"/><rect x="286" y="36" width="24" height="8"/><polygon points="332,62 314,52 314,72"/><rect x="290" y="58" width="24" height="8"/></g>
+      <line x1="60" y1="30" x2="60" y2="70" stroke="#e8eef5" stroke-dasharray="3 3"/><line x1="180" y1="30" x2="180" y2="70" stroke="#e8eef5" stroke-dasharray="3 3"/><line x1="260" y1="51" x2="340" y2="51" stroke="#e8eef5" stroke-dasharray="3 3"/>
+      <text x="60" y="88" text-anchor="middle" style="font-size:11px">new sea floor</text><text x="180" y="88" text-anchor="middle" style="font-size:11px">volcanoes, mountains</text><text x="300" y="88" text-anchor="middle" style="font-size:11px">earthquakes only</text>
+    </svg>
     <h4>Maps</h4><ul>
       <li><b>BOLTS</b>: Border, Orientation, Legend, Title, Scale (plus a source). Blue is only for water.</li>
       <li>Scale three ways: <b>linear</b> (a bar), <b>statement</b> (1 cm = 100 km), <b>representative fraction</b> (1:50 000).</li>
@@ -106,6 +172,11 @@ h3{font:800 30px/1 var(--display);text-transform:uppercase;margin:26px 0 10px}
   </div></details>
 
   <details class="unit"><summary><small>UNIT 2 · about 3 min</small>Landforms, climate, soil</summary><div class="in">
+    <svg viewBox="0 0 360 110" role="img" aria-label="Mountains by age: the Cordillera is tall and jagged because it is youngest, the Innuitian is second youngest, and the Appalachians are low and rounded because they are old.">
+      <rect x="0" y="80" width="360" height="30" fill="#3f6b3f"/>
+      <polygon points="10,80 40,14 58,44 78,4 100,40 116,80" fill="#8e6bb8"/><polygon points="128,80 160,36 180,52 200,30 236,80" fill="#4f86b0"/><path d="M248 80 Q270 58 290 64 Q310 54 352 80 Z" fill="#d98a4e"/>
+      <text x="63" y="96" text-anchor="middle" style="font-size:11px">Cordillera: youngest</text><text x="182" y="96" text-anchor="middle" style="font-size:11px">Innuitian: 2nd</text><text x="300" y="96" text-anchor="middle" style="font-size:11px">Appalachian: old</text>
+    </svg>
     <h4>Seven landform regions</h4><ul>
       <li><b>Canadian Shield</b>: oldest rock, lakes, minerals (nickel, gold, uranium, copper, zinc).</li>
       <li><b>Cordillera</b>: youngest mountains, the Rockies, the <b>Continental Divide</b> (water flows west or east).</li>
@@ -122,6 +193,14 @@ h3{font:800 30px/1 var(--display);text-transform:uppercase;margin:26px 0 10px}
   </div></details>
 
   <details class="unit"><summary><small>UNIT 3 · about 3 min</small>Resources and sustainability</summary><div class="in">
+    <svg viewBox="0 0 360 120" role="img" aria-label="Sustained yield. Left: the catch is smaller than what grows back each year, so the resource lasts. Right: the catch is bigger than what grows back, like cod before 1992, so it collapses.">
+      <text x="90" y="16" text-anchor="middle" style="font-size:12px;fill:#8fd08f">LASTS</text><text x="270" y="16" text-anchor="middle" style="font-size:12px;fill:#ff8a7a">RUNS OUT (cod, 1992)</text>
+      <rect x="40" y="40" width="36" height="56" fill="#3f9a5a"/><rect x="104" y="62" width="36" height="34" fill="#c8682f"/>
+      <rect x="220" y="62" width="36" height="34" fill="#3f9a5a"/><rect x="284" y="30" width="36" height="66" fill="#c8682f"/>
+      <text x="58" y="110" text-anchor="middle" style="font-size:10px">grows back</text><text x="122" y="110" text-anchor="middle" style="font-size:10px">taken</text>
+      <text x="238" y="110" text-anchor="middle" style="font-size:10px">grows back</text><text x="302" y="110" text-anchor="middle" style="font-size:10px">taken</text>
+    </svg>
+    <p style="margin:0 0 4px"><b>Sustained yield</b>: take no more than grows back.</p>
     <h4>The big idea</h4><ul>
       <li>A renewable resource stays renewable only if we take no more than grows back: <b>sustained yield</b>. Non-renewable takes longer than a lifetime (oil, soil).</li>
       <li><b>Sustainable development</b>: meet needs now and later, balancing environment, society and economy (Brundtland Report, 1987). 17 SDGs, 2015 to 2030.</li>
